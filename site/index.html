@@ -881,7 +881,7 @@ Run npm test before finishing.
 Be very careful and think hard about everything and make sure the code is perfect and also good and has no bugs.`;
 
 // ---- Analytics: fill in your IDs; loads only on your own domain ----
-const ANALYTICS = {domain:"promptshelf.dev", ga4:"G-XXXXXXXXXX", posthogKey:"", posthogHost:"https://us.i.posthog.com"};
+const ANALYTICS = {domain:"promptshelf.dev", ga4:"G-5T79GJ67K5", posthogKey:"", posthogHost:"https://us.i.posthog.com"};
 const ON_SITE = location.hostname===ANALYTICS.domain||location.hostname==="www."+ANALYTICS.domain;
 function loadScript(src){const s=document.createElement("script");s.async=true;s.src=src;document.head.appendChild(s);return s}
 if(ON_SITE&&/^G-[A-Z0-9]{6,}$/.test(ANALYTICS.ga4)&&!ANALYTICS.ga4.includes("XXXX")){
