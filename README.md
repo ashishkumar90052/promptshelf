@@ -7,7 +7,7 @@ The site is a single static page in `site/`. Every push to `main` deploys it to 
 ## Setup
 1. Repo **Settings → Pages → Source: GitHub Actions**.
 2. Push to `main` (or run the workflow from the Actions tab).
-3. Site goes live at `https://<user>.github.io/<repo>/`.
+3. Site goes live at `https://ashishkumar90052.github.io/promptshelf/`.
 
 ## Add a tip
 Edit the `TIPS` array in `site/index.html` and push.
