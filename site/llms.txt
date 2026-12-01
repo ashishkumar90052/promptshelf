@@ -1,0 +1,56 @@
+# Promptshelf
+
+> Free library of copy-paste Claude Code skills, prompts, CLAUDE.md rules and subagents for coding agents (Claude Code, Codex, Cursor).
+
+Install a skill: save it as .claude/skills/<name>/SKILL.md (project) or ~/.claude/skills/<name>/SKILL.md (global).
+
+## Skill
+
+- [Handoff: compress a session for a fresh start](https://promptshelf.dev/#sk-handoff): When context is filling up, write a doc the next session can pick up from cold. (Claude Code, Codex)
+- [Systematic debugging](https://promptshelf.dev/#sk-debug): Stops guess-and-patch loops: hypothesis, evidence, then fix. (Claude Code, Codex, Any agent)
+- [Test-driven development loop](https://promptshelf.dev/#sk-tdd): Red, green, refactor — enforced, one behaviour at a time. (Claude Code, Codex)
+- [Clarify before building](https://promptshelf.dev/#sk-brainstorm): Turns a vague request into a spec through a short round of questions. (Claude Code, Codex, Any agent)
+- [Plan, then execute in batches](https://promptshelf.dev/#sk-plan-exec): Write a numbered plan, then work through it with checkpoints. (Claude Code)
+- [Web app testing with Playwright](https://promptshelf.dev/#sk-webapp-test): Let the agent click through your app and check it actually works. (Claude Code, Codex)
+- [MCP server builder](https://promptshelf.dev/#sk-mcp-builder): Scaffold a well-designed MCP server for any API. (Claude Code)
+- [Skill creator](https://promptshelf.dev/#sk-skill-creator): Turn a workflow you keep repeating into a reusable skill. (Claude Code, Codex)
+- [Frontend design with a point of view](https://promptshelf.dev/#sk-frontend): Commit to an aesthetic direction before writing any UI code. (Claude Code, Codex, Cursor)
+- [React & Next.js performance rules](https://promptshelf.dev/#sk-react): Catch the re-render, waterfall and bundle mistakes agents commonly make. (Claude Code, Codex, Cursor)
+- [Postgres schema & query hygiene](https://promptshelf.dev/#sk-postgres): Safer migrations and faster queries from your agent. (Claude Code, Codex)
+- [Static analysis sweep](https://promptshelf.dev/#sk-static): Run the right linters and type checkers, then triage the findings sensibly. (Claude Code, Codex)
+- [Parallel work with git worktrees](https://promptshelf.dev/#sk-worktrees): Run several agents on separate branches without them stepping on each other. (Claude Code)
+- [Safe dependency upgrades](https://promptshelf.dev/#sk-deps): Upgrade packages one risk level at a time, reading changelogs first. (Claude Code, Codex)
+- [Accessibility audit](https://promptshelf.dev/#sk-a11y): Find and fix the issues that block keyboard and screen-reader users. (Claude Code, Codex, Cursor)
+- [Changelog from commits](https://promptshelf.dev/#sk-changelog): Turn git history into a release note users actually understand. (Claude Code, Codex, Any agent)
+- [Coordinator skill for parallel subagents](https://promptshelf.dev/#coordinator-skill): Split big tasks into independent chunks and merge the results. (Claude Code)
+- [Extract design tokens from a messy CSS codebase](https://promptshelf.dev/#design-tokens): Turn scattered hex codes and pixel values into a token system. (Claude Code, Codex)
+
+## Rules
+
+- [Four rules for a lean CLAUDE.md](https://promptshelf.dev/#lean-claude-md): Drop at the top of any rules file to keep the agent focused and honest. (Claude Code, Codex)
+- [Single-file HTML page rules](https://promptshelf.dev/#html-page): Get clean, self-contained HTML pages that just open and work. (Any agent)
+- [Pick the cheapest model that can do it](https://promptshelf.dev/#model-router): Cut token spend by routing simple work to smaller models. (Claude Code, Codex)
+- [Checkpoint file for multi-hour runs](https://promptshelf.dev/#long-run-checkpoint): Survive context resets: the agent keeps a running progress log. (Claude Code, Codex)
+- [Conventional commit messages](https://promptshelf.dev/#commit-msg): Consistent, scannable git history from your agent. (Any agent, Grok)
+- [Overnight autonomous run guardrails](https://promptshelf.dev/#overnight-run): Let the agent work unattended without waking up to chaos. (Claude Code, Codex)
+
+## Prompt
+
+- [Delete-first project review](https://promptshelf.dev/#delete-first): Find dead code, unused deps and stale files before adding anything new. (Any agent)
+- [PR self-check before you push](https://promptshelf.dev/#pr-self-check): Have the agent review its own diff like a strict senior reviewer. (Claude Code, Codex)
+- [Make this UI not look AI-generated](https://promptshelf.dev/#design-polish): Push generated frontends past the generic purple-gradient look. (Claude Code, Codex, Cursor)
+- [Safe Mac disk cleanup](https://promptshelf.dev/#mac-cleanup): Reclaim gigabytes from caches and build artefacts without deleting anything important. (Claude Code)
+- [Reproduce the bug before fixing it](https://promptshelf.dev/#test-first-bug): Stops agents from 'fixing' things they never actually reproduced. (Any agent)
+- [README that people actually read](https://promptshelf.dev/#readme-writer): Generate a concise README from the codebase itself. (Any agent, Grok)
+- [Token cost audit of my session](https://promptshelf.dev/#cost-audit): See where tokens went and how to spend fewer next time. (Claude Code)
+- [Security pass on changed files](https://promptshelf.dev/#security-pass): Quick OWASP-style sweep focused only on what changed. (Claude Code, Codex, Cursor)
+- [Launch post that isn't cringe](https://promptshelf.dev/#launch-tweet): Draft a plain, specific launch announcement from your changelog. (Any agent, Grok)
+- [Map an unfamiliar codebase in 10 minutes](https://promptshelf.dev/#explain-codebase): Onboard fast to a repo you've never seen. (Any agent, Cursor)
+
+## Subagents
+
+- [Pre-launch checklist agent](https://promptshelf.dev/#launch-checklist): A reviewer subagent that walks the launch checklist for you. (Claude Code)
+
+## Connector
+
+- [Read-only GitHub connector setup](https://promptshelf.dev/#github-connector): Give your agent issue and PR context without write access. (Claude Code, Codex)

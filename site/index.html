@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<title>Claude Code Skills, Prompts &amp; CLAUDE.md Rules — Promptshelf</title>
+<meta name="description" content="Free library of copy-paste Claude Code skills, prompts, CLAUDE.md rules and subagents. Tested SKILL.md files for debugging, TDD, handoff, MCP and frontend design. Works with Codex and Cursor too.">
+<meta name="keywords" content="claude code skills, SKILL.md examples, CLAUDE.md examples, claude code prompts, AGENTS.md, codex prompts, cursor rules, agent skills, MCP server, subagents">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://promptshelf.dev/">
+<link rel="alternate" type="application/rss+xml" title="Promptshelf — new tips" href="https://promptshelf.dev/rss.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5c451'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='19' text-anchor='middle' fill='%23111'%3EP%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Promptshelf">
+<meta property="og:url" content="https://promptshelf.dev/">
+<meta property="og:title" content="Claude Code Skills, Prompts &amp; CLAUDE.md Rules — ready to copy">
+<meta property="og:description" content="A hand-picked shelf of skills, prompts and rules for Claude Code, Codex and Cursor. Find one, copy it, ship faster.">
+<meta property="og:image" content="https://promptshelf.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code Skills, Prompts &amp; CLAUDE.md Rules">
+<meta name="twitter:description" content="Copy-paste skills, prompts and rules for coding agents.">
+<meta name="twitter:image" content="https://promptshelf.dev/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://promptshelf.dev/#website","url":"https://promptshelf.dev/","name":"Promptshelf","description":"Copy-paste Claude Code skills, prompts and CLAUDE.md rules for coding agents.","inLanguage":"en","publisher":{"@id":"https://promptshelf.dev/#org"}},
+ {"@type":"Organization","@id":"https://promptshelf.dev/#org","name":"Promptshelf","url":"https://promptshelf.dev/","logo":"https://promptshelf.dev/logo.png"},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"What is a Claude Code skill?","acceptedAnswer":{"@type":"Answer","text":"A skill is a folder with a SKILL.md file: a name, a description that tells Claude when to use it, and step-by-step instructions. Claude Code loads it automatically when a task matches the description."}},
+  {"@type":"Question","name":"How do I install a skill from Promptshelf?","acceptedAnswer":{"@type":"Answer","text":"Copy the skill and save it as .claude/skills/<name>/SKILL.md in your project, or ~/.claude/skills/<name>/SKILL.md to use it in every project. Restart Claude Code and it will pick it up."}},
+  {"@type":"Question","name":"What is the difference between CLAUDE.md and a skill?","acceptedAnswer":{"@type":"Answer","text":"CLAUDE.md is always loaded and holds project-wide rules. A skill only loads when its description matches the task, so it can hold longer, specialised instructions without filling the context window."}},
+  {"@type":"Question","name":"Do these prompts work with Codex and Cursor?","acceptedAnswer":{"@type":"Answer","text":"Most do. Each tip lists the agents it has been used with. Rules files also work as AGENTS.md for Codex or as Cursor rules."}},
+  {"@type":"Question","name":"Is Promptshelf free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tip in the library is free to copy. Pro adds sync across devices and update alerts."}}
+ ]}
+]}
+</script>
+<!--ITEMLIST_JSONLD--><script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Claude Code skills, prompts and rules","numberOfItems":36,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://promptshelf.dev/#sk-handoff","item":{"@type":"CreativeWork","name":"Handoff: compress a session for a fresh start","description":"When context is filling up, write a doc the next session can pick up from cold.","genre":"Skill","keywords":"Long runs, Claude Code, Codex","dateCreated":"2026-11-30","url":"https://promptshelf.dev/#sk-handoff"}},{"@type":"ListItem","position":2,"url":"https://promptshelf.dev/#sk-debug","item":{"@type":"CreativeWork","name":"Systematic debugging","description":"Stops guess-and-patch loops: hypothesis, evidence, then fix.","genre":"Skill","keywords":"Codebase, Claude Code, Codex, Any agent","dateCreated":"2026-11-30","url":"https://promptshelf.dev/#sk-debug"}},{"@type":"ListItem","position":3,"url":"https://promptshelf.dev/#sk-tdd","item":{"@type":"CreativeWork","name":"Test-driven development loop","description":"Red, green, refactor — enforced, one behaviour at a time.","genre":"Skill","keywords":"Codebase, Claude Code, Codex","dateCreated":"2026-11-29","url":"https://promptshelf.dev/#sk-tdd"}},{"@type":"ListItem","position":4,"url":"https://promptshelf.dev/#sk-brainstorm","item":{"@type":"CreativeWork","name":"Clarify before building","description":"Turns a vague request into a spec through a short round of questions.","genre":"Skill","keywords":"Codebase, Claude Code, Codex, Any agent","dateCreated":"2026-11-29","url":"https://promptshelf.dev/#sk-brainstorm"}},{"@type":"ListItem","position":5,"url":"https://promptshelf.dev/#sk-plan-exec","item":{"@type":"CreativeWork","name":"Plan, then execute in batches","description":"Write a numbered plan, then work through it with checkpoints.","genre":"Skill","keywords":"Long runs, Claude Code","dateCreated":"2026-11-28","url":"https://promptshelf.dev/#sk-plan-exec"}},{"@type":"ListItem","position":6,"url":"https://promptshelf.dev/#sk-webapp-test","item":{"@type":"CreativeWork","name":"Web app testing with Playwright","description":"Let the agent click through your app and check it actually works.","genre":"Skill","keywords":"Review, Claude Code, Codex","dateCreated":"2026-11-28","url":"https://promptshelf.dev/#sk-webapp-test"}},{"@type":"ListItem","position":7,"url":"https://promptshelf.dev/#sk-mcp-builder","item":{"@type":"CreativeWork","name":"MCP server builder","description":"Scaffold a well-designed MCP server for any API.","genre":"Skill","keywords":"Codebase, Claude Code","dateCreated":"2026-11-27","url":"https://promptshelf.dev/#sk-mcp-builder"}},{"@type":"ListItem","position":8,"url":"https://promptshelf.dev/#sk-skill-creator","item":{"@type":"CreativeWork","name":"Skill creator","description":"Turn a workflow you keep repeating into a reusable skill.","genre":"Skill","keywords":"Writing, Claude Code, Codex","dateCreated":"2026-11-27","url":"https://promptshelf.dev/#sk-skill-creator"}},{"@type":"ListItem","position":9,"url":"https://promptshelf.dev/#lean-claude-md","item":{"@type":"CreativeWork","name":"Four rules for a lean CLAUDE.md","description":"Drop at the top of any rules file to keep the agent focused and honest.","genre":"Rules","keywords":"Codebase, Claude Code, Codex","dateCreated":"2026-11-26","url":"https://promptshelf.dev/#lean-claude-md"}},{"@type":"ListItem","position":10,"url":"https://promptshelf.dev/#sk-frontend","item":{"@type":"CreativeWork","name":"Frontend design with a point of view","description":"Commit to an aesthetic direction before writing any UI code.","genre":"Skill","keywords":"Design, Claude Code, Codex, Cursor","dateCreated":"2026-11-26","url":"https://promptshelf.dev/#sk-frontend"}},{"@type":"ListItem","position":11,"url":"https://promptshelf.dev/#sk-react","item":{"@type":"CreativeWork","name":"React & Next.js performance rules","description":"Catch the re-render, waterfall and bundle mistakes agents commonly make.","genre":"Skill","keywords":"Codebase, Claude Code, Codex, Cursor","dateCreated":"2026-11-26","url":"https://promptshelf.dev/#sk-react"}},{"@type":"ListItem","position":12,"url":"https://promptshelf.dev/#sk-postgres","item":{"@type":"CreativeWork","name":"Postgres schema & query hygiene","description":"Safer migrations and faster queries from your agent.","genre":"Skill","keywords":"Codebase, Claude Code, Codex","dateCreated":"2026-11-25","url":"https://promptshelf.dev/#sk-postgres"}},{"@type":"ListItem","position":13,"url":"https://promptshelf.dev/#sk-static","item":{"@type":"CreativeWork","name":"Static analysis sweep","description":"Run the right linters and type checkers, then triage the findings sensibly.","genre":"Skill","keywords":"Review, Claude Code, Codex","dateCreated":"2026-11-25","url":"https://promptshelf.dev/#sk-static"}},{"@type":"ListItem","position":14,"url":"https://promptshelf.dev/#delete-first","item":{"@type":"CreativeWork","name":"Delete-first project review","description":"Find dead code, unused deps and stale files before adding anything new.","genre":"Prompt","keywords":"Review, Any agent","dateCreated":"2026-11-24","url":"https://promptshelf.dev/#delete-first"}},{"@type":"ListItem","position":15,"url":"https://promptshelf.dev/#sk-worktrees","item":{"@type":"CreativeWork","name":"Parallel work with git worktrees","description":"Run several agents on separate branches without them stepping on each other.","genre":"Skill","keywords":"Long runs, Claude Code","dateCreated":"2026-11-24","url":"https://promptshelf.dev/#sk-worktrees"}},{"@type":"ListItem","position":16,"url":"https://promptshelf.dev/#sk-deps","item":{"@type":"CreativeWork","name":"Safe dependency upgrades","description":"Upgrade packages one risk level at a time, reading changelogs first.","genre":"Skill","keywords":"Codebase, Claude Code, Codex","dateCreated":"2026-11-24","url":"https://promptshelf.dev/#sk-deps"}},{"@type":"ListItem","position":17,"url":"https://promptshelf.dev/#sk-a11y","item":{"@type":"CreativeWork","name":"Accessibility audit","description":"Find and fix the issues that block keyboard and screen-reader users.","genre":"Skill","keywords":"Design, Claude Code, Codex, Cursor","dateCreated":"2026-11-23","url":"https://promptshelf.dev/#sk-a11y"}},{"@type":"ListItem","position":18,"url":"https://promptshelf.dev/#sk-changelog","item":{"@type":"CreativeWork","name":"Changelog from commits","description":"Turn git history into a release note users actually understand.","genre":"Skill","keywords":"Launch, Claude Code, Codex, Any agent","dateCreated":"2026-11-23","url":"https://promptshelf.dev/#sk-changelog"}},{"@type":"ListItem","position":19,"url":"https://promptshelf.dev/#pr-self-check","item":{"@type":"CreativeWork","name":"PR self-check before you push","description":"Have the agent review its own diff like a strict senior reviewer.","genre":"Prompt","keywords":"Review, Claude Code, Codex","dateCreated":"2026-11-22","url":"https://promptshelf.dev/#pr-self-check"}},{"@type":"ListItem","position":20,"url":"https://promptshelf.dev/#coordinator-skill","item":{"@type":"CreativeWork","name":"Coordinator skill for parallel subagents","description":"Split big tasks into independent chunks and merge the results.","genre":"Skill","keywords":"Long runs, Claude Code","dateCreated":"2026-11-20","url":"https://promptshelf.dev/#coordinator-skill"}},{"@type":"ListItem","position":21,"url":"https://promptshelf.dev/#design-polish","item":{"@type":"CreativeWork","name":"Make this UI not look AI-generated","description":"Push generated frontends past the generic purple-gradient look.","genre":"Prompt","keywords":"Design, Claude Code, Codex, Cursor","dateCreated":"2026-11-18","url":"https://promptshelf.dev/#design-polish"}},{"@type":"ListItem","position":22,"url":"https://promptshelf.dev/#mac-cleanup","item":{"@type":"CreativeWork","name":"Safe Mac disk cleanup","description":"Reclaim gigabytes from caches and build artefacts without deleting anything important.","genre":"Prompt","keywords":"Codebase, Claude Code","dateCreated":"2026-11-15","url":"https://promptshelf.dev/#mac-cleanup"}},{"@type":"ListItem","position":23,"url":"https://promptshelf.dev/#html-page","item":{"@type":"CreativeWork","name":"Single-file HTML page rules","description":"Get clean, self-contained HTML pages that just open and work.","genre":"Rules","keywords":"Design, Any agent","dateCreated":"2026-11-12","url":"https://promptshelf.dev/#html-page"}},{"@type":"ListItem","position":24,"url":"https://promptshelf.dev/#model-router","item":{"@type":"CreativeWork","name":"Pick the cheapest model that can do it","description":"Cut token spend by routing simple work to smaller models.","genre":"Rules","keywords":"Models and cost, Claude Code, Codex","dateCreated":"2026-11-10","url":"https://promptshelf.dev/#model-router"}},{"@type":"ListItem","position":25,"url":"https://promptshelf.dev/#long-run-checkpoint","item":{"@type":"CreativeWork","name":"Checkpoint file for multi-hour runs","description":"Survive context resets: the agent keeps a running progress log.","genre":"Rules","keywords":"Long runs, Claude Code, Codex","dateCreated":"2026-11-08","url":"https://promptshelf.dev/#long-run-checkpoint"}},{"@type":"ListItem","position":26,"url":"https://promptshelf.dev/#test-first-bug","item":{"@type":"CreativeWork","name":"Reproduce the bug before fixing it","description":"Stops agents from 'fixing' things they never actually reproduced.","genre":"Prompt","keywords":"Codebase, Any agent","dateCreated":"2026-11-05","url":"https://promptshelf.dev/#test-first-bug"}},{"@type":"ListItem","position":27,"url":"https://promptshelf.dev/#launch-checklist","item":{"@type":"CreativeWork","name":"Pre-launch checklist agent","description":"A reviewer subagent that walks the launch checklist for you.","genre":"Subagents","keywords":"Launch, Claude Code","dateCreated":"2026-11-02","url":"https://promptshelf.dev/#launch-checklist"}},{"@type":"ListItem","position":28,"url":"https://promptshelf.dev/#readme-writer","item":{"@type":"CreativeWork","name":"README that people actually read","description":"Generate a concise README from the codebase itself.","genre":"Prompt","keywords":"Writing, Any agent, Grok","dateCreated":"2026-10-29","url":"https://promptshelf.dev/#readme-writer"}},{"@type":"ListItem","position":29,"url":"https://promptshelf.dev/#github-connector","item":{"@type":"CreativeWork","name":"Read-only GitHub connector setup","description":"Give your agent issue and PR context without write access.","genre":"Connector","keywords":"Codebase, Claude Code, Codex","dateCreated":"2026-10-25","url":"https://promptshelf.dev/#github-connector"}},{"@type":"ListItem","position":30,"url":"https://promptshelf.dev/#cost-audit","item":{"@type":"CreativeWork","name":"Token cost audit of my session","description":"See where tokens went and how to spend fewer next time.","genre":"Prompt","keywords":"Models and cost, Claude Code","dateCreated":"2026-10-21","url":"https://promptshelf.dev/#cost-audit"}},{"@type":"ListItem","position":31,"url":"https://promptshelf.dev/#security-pass","item":{"@type":"CreativeWork","name":"Security pass on changed files","description":"Quick OWASP-style sweep focused only on what changed.","genre":"Prompt","keywords":"Review, Claude Code, Codex, Cursor","dateCreated":"2026-10-18","url":"https://promptshelf.dev/#security-pass"}},{"@type":"ListItem","position":32,"url":"https://promptshelf.dev/#commit-msg","item":{"@type":"CreativeWork","name":"Conventional commit messages","description":"Consistent, scannable git history from your agent.","genre":"Rules","keywords":"Writing, Any agent, Grok","dateCreated":"2026-10-14","url":"https://promptshelf.dev/#commit-msg"}},{"@type":"ListItem","position":33,"url":"https://promptshelf.dev/#design-tokens","item":{"@type":"CreativeWork","name":"Extract design tokens from a messy CSS codebase","description":"Turn scattered hex codes and pixel values into a token system.","genre":"Skill","keywords":"Design, Claude Code, Codex","dateCreated":"2026-10-10","url":"https://promptshelf.dev/#design-tokens"}},{"@type":"ListItem","position":34,"url":"https://promptshelf.dev/#launch-tweet","item":{"@type":"CreativeWork","name":"Launch post that isn't cringe","description":"Draft a plain, specific launch announcement from your changelog.","genre":"Prompt","keywords":"Launch, Any agent, Grok","dateCreated":"2026-10-06","url":"https://promptshelf.dev/#launch-tweet"}},{"@type":"ListItem","position":35,"url":"https://promptshelf.dev/#overnight-run","item":{"@type":"CreativeWork","name":"Overnight autonomous run guardrails","description":"Let the agent work unattended without waking up to chaos.","genre":"Rules","keywords":"Long runs, Claude Code, Codex","dateCreated":"2026-10-02","url":"https://promptshelf.dev/#overnight-run"}},{"@type":"ListItem","position":36,"url":"https://promptshelf.dev/#explain-codebase","item":{"@type":"CreativeWork","name":"Map an unfamiliar codebase in 10 minutes","description":"Onboard fast to a repo you've never seen.","genre":"Prompt","keywords":"Codebase, Any agent, Cursor","dateCreated":"2026-09-28","url":"https://promptshelf.dev/#explain-codebase"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b;--bg2:#111113;--card:#141417;--card2:#1a1a1e;--line:#26262b;--line2:#333339;
+  --text:#ededef;--muted:#9a9aa3;--dim:#6b6b74;--accent:#f5c451;--accent2:#ffdd85;--green:#5fd38d;
+  --r:14px;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body.nomotion *,body.nomotion *::before,body.nomotion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--muted)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* banner */
+.banner{background:linear-gradient(90deg,#2a2210,#1a1508);border-bottom:1px solid #3a2f12;font-size:13px;text-align:center;padding:8px 40px;color:var(--accent2);position:relative}
+.banner b{color:#fff}
+.banner button{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(10,10,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;gap:18px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.02em;font-size:17px}
+.logo-mark{width:26px;height:26px;border-radius:7px;background:var(--accent);display:grid;place-items:center;color:#111;font-size:14px;font-weight:800}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav a{padding:7px 11px;border-radius:8px;color:var(--muted);font-size:14px}
+.nav a:hover{color:var(--text);background:var(--card)}
+.hdr-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:9px;border:1px solid var(--line2);font-size:14px;font-weight:500;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#4a4a52;background:var(--card)}
+.btn.pri{background:var(--accent);color:#111;border-color:var(--accent)}
+.btn.pri:hover{background:var(--accent2)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.searchbtn{color:var(--muted);min-width:170px;justify-content:space-between}
+.count-pill{background:var(--accent);color:#111;border-radius:99px;font-size:11px;font-weight:700;padding:0 6px;min-width:18px;text-align:center}
+.burger{display:none;font-size:22px;padding:4px 8px}
+
+/* hero */
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 6px;margin-bottom:22px}
+.eyebrow span{background:var(--card2);border-radius:99px;padding:1px 8px;color:var(--accent)}
+h1{font-size:clamp(36px,5.2vw,58px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:18px;margin:18px 0 28px;max-width:500px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(245,196,81,.15)}
+.feat-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.feat-top .t{font-weight:600;font-size:14px}
+.feat pre{font-family:var(--mono);font-size:12.5px;line-height:1.65;padding:18px;color:#cfcfd6;white-space:pre-wrap;max-height:300px;overflow:auto}
+.feat-bot{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+
+/* sections */
+section{padding:48px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h2{font-size:28px;letter-spacing:-.025em;font-weight:700}
+.sec-h p{color:var(--muted);margin-top:4px}
+
+/* install tabs */
+.install{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:4px;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:18px}
+.tabs button{padding:7px 13px;border-radius:8px;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.tabs button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.cmd{display:flex;align-items:center;gap:10px;background:#0c0c0e;border:1px solid var(--line);border-radius:10px;padding:12px 12px 12px 16px;font-family:var(--mono);font-size:13px;margin-bottom:10px}
+.cmd code{flex:1;overflow-x:auto;white-space:nowrap;color:#d8d8de}
+.cmd code::before{content:"$ ";color:var(--dim)}
+.install .note{color:var(--muted);font-size:13.5px;margin-top:6px}
+
+/* browser */
+.browser{display:grid;grid-template-columns:220px 1fr;gap:28px}
+.side{position:sticky;top:80px;align-self:start}
+.side h4{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin:18px 0 8px;font-weight:600}
+.side h4:first-child{margin-top:0}
+.side button{display:flex;justify-content:space-between;width:100%;padding:7px 10px;border-radius:8px;color:var(--muted);font-size:14px;text-align:left}
+.side button:hover{background:var(--card);color:var(--text)}
+.side button.on{background:var(--card2);color:var(--text)}
+.side button small{color:var(--dim);font-size:12px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 40px 10px 38px;outline:none;transition:.15s}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--dim)}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{padding:6px 11px;border-radius:7px;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--card2);color:var(--text)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:5px 11px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--muted);transition:.15s}
+.chip:hover{border-color:var(--line2);color:var(--text)}
+.chip.on{background:var(--text);color:#111;border-color:var(--text)}
+.chip small{opacity:.6;margin-left:3px}
+.result-meta{color:var(--dim);font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;transition:.18s;cursor:pointer;min-width:0}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);background:#17171b}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.type{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em}
+.type.Prompt{background:#1d2a3f;color:#8ab4ff}.type.Rules{background:#2c2215;color:#f5c451}.type.Skill{background:#1b2e24;color:#6ee0a0}.type.Subagents{background:#2d1d33;color:#d69bff}.type.Connector{background:#332020;color:#ff9b8a}
+.agent{font-size:12px;color:var(--dim)}
+.card h3{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.card .use{color:var(--muted);font-size:13.5px}
+.card .peek{font-family:var(--mono);font-size:12px;color:#a9a9b2;background:#0e0e10;border:1px solid var(--line);border-radius:8px;padding:9px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px;font-size:12.5px;color:var(--dim)}
+.copy{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1px solid var(--line2);font-size:13px;font-weight:500;color:var(--text);transition:.15s}
+.copy:hover{background:var(--card2)}
+.copy.done{border-color:var(--green);color:var(--green)}
+.empty{text-align:center;padding:60px 20px;color:var(--muted);border:1px dashed var(--line2);border-radius:var(--r)}
+
+/* need */
+.needs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.need{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:.18s;text-align:left;display:flex;flex-direction:column;gap:8px}
+.need:hover{border-color:var(--accent)}
+.need .ic{font-size:22px}
+.need h3{font-size:16px}
+.need p{color:var(--muted);font-size:13.5px;flex:1}
+.need span{color:var(--accent);font-size:13px;font-weight:500}
+
+/* checker */
+.checker{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.checker textarea{width:100%;min-height:220px;background:#0c0c0e;border:1px solid var(--line);border-radius:12px;padding:14px;font-family:var(--mono);font-size:12.5px;color:var(--text);resize:vertical;outline:none}
+.checker textarea:focus{border-color:var(--accent)}
+.report{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px}
+.report li{list-style:none;padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.report li:last-child{border:0}
+.score{font-size:36px;font-weight:700;letter-spacing:-.03em}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.price.pro{border-color:var(--accent);background:linear-gradient(180deg,#1a1710,var(--card))}
+.price .amt{font-size:38px;font-weight:700;letter-spacing:-.03em;margin:8px 0}
+.price .amt s{font-size:18px;color:var(--dim);font-weight:500;margin-left:6px}
+.price ul{list-style:none;margin:16px 0 20px;color:var(--muted);font-size:14px}
+.price li{padding:5px 0}
+.price li::before{content:"✓  ";color:var(--green)}
+
+/* faq */
+.faq{max-width:820px;display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:"+";color:var(--muted);font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin-top:10px;font-size:14.5px}
+.faq code,.card code{font-family:var(--mono);font-size:12.5px;background:#0c0c0e;padding:1px 5px;border-radius:4px}
+.card h3 a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:40px;padding:44px 0 30px;color:var(--muted);font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+footer h5{color:var(--text);font-size:13px;margin-bottom:10px}
+footer a,footer .lnk{display:block;padding:3px 0;color:var(--muted);text-align:left}
+footer a:hover,footer .lnk:hover{color:var(--text)}
+.toggles{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap}
+.tg{display:flex;gap:8px;align-items:center;font-size:13px}
+.sw{width:34px;height:20px;border-radius:99px;background:var(--line2);position:relative;transition:.2s}
+.sw::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
+.sw.on{background:var(--accent)}.sw.on::after{left:16px}
+.fbot{display:flex;justify-content:space-between;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);flex-wrap:wrap;gap:10px}
+
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:80;display:none;align-items:flex-start;justify-content:center;padding:60px 16px;overflow:auto}
+.ov.show{display:flex;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.modal{background:var(--bg2);border:1px solid var(--line2);border-radius:18px;width:100%;max-width:720px;overflow:hidden;animation:pop .18s}
+@keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}}
+.modal-h{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.modal-h h3{font-size:20px;letter-spacing:-.02em;margin-top:8px}
+.modal-h p{color:var(--muted);font-size:14px;margin-top:4px}
+.x{font-size:22px;color:var(--muted);align-self:flex-start;padding:0 4px}
+.modal pre{font-family:var(--mono);font-size:12.5px;line-height:1.7;padding:20px 22px;white-space:pre-wrap;color:#d4d4da;max-height:50vh;overflow:auto;background:#0c0c0e}
+.modal-f{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg2);border-left:1px solid var(--line2);z-index:90;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.drawer-h{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer-b{flex:1;overflow:auto;padding:14px}
+.dc{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer}
+.dc:hover{background:var(--card)}
+.dc small{color:var(--dim);display:block;font-size:12px}
+.qs{max-width:600px}
+.qs input{width:100%;background:transparent;border:0;outline:none;padding:18px 22px;font-size:17px;border-bottom:1px solid var(--line)}
+.qs-list{max-height:55vh;overflow:auto;padding:6px}
+.qs-item{padding:10px 14px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.qs-item.on,.qs-item:hover{background:var(--card2)}
+.qs-item small{color:var(--dim)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:#111;padding:10px 18px;border-radius:10px;font-weight:500;font-size:14px;z-index:100;transition:.25s;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.form input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:6px 0 10px;outline:none}
+.form input:focus{border-color:var(--accent)}
+.mnav{display:none}
+
+@media (max-width:900px){
+  .nav,.searchbtn{display:none}.burger{display:block}
+  .hero{grid-template-columns:1fr;padding-top:40px;gap:32px}
+  .browser{grid-template-columns:1fr}
+  .side{position:static;display:none}
+  .needs{grid-template-columns:1fr 1fr}
+  .checker,.prices{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .mnav.show{display:block;border-top:1px solid var(--line);padding:10px 20px 16px}
+  .mnav a{display:block;padding:10px 0;color:var(--muted);border-bottom:1px solid var(--line)}
+}
+@media (max-width:520px){
+  .needs{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+  .hdr-r .btn.signin{display:none}
+  .banner{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="banner" id="banner">🎉 <b>Cyber week:</b> Promptshelf Pro for one year — <b>$49</b> <s style="opacity:.6">$79</s> · <a href="#pricing" style="text-decoration:underline">Grab it</a><button onclick="this.parentNode.remove()" aria-label="Dismiss">×</button></div>
+
+<header>
+  <div class="wrap hdr">
+    <a href="#top" class="logo"><div class="logo-mark">P</div>Promptshelf</a>
+    <nav class="nav">
+      <a href="#library">Library</a>
+      <a href="#needs">Topics</a>
+      <a href="#checker">Rules checker</a>
+      <a href="#install">Install</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="hdr-r">
+      <button class="btn searchbtn" onclick="openQS()"><span>Search tips…</span><kbd>/</kbd></button>
+      <button class="btn" onclick="openDrawer()">Your copies <span class="count-pill" id="copyCount">0</span></button>
+      <button class="btn pri signin" onclick="openSignin()">Sign in</button>
+      <button class="burger" onclick="document.getElementById('mnav').classList.toggle('show')" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" onclick="this.classList.remove('show')">
+    <a href="#library">Library</a><a href="#needs">Topics</a><a href="#checker">Rules checker</a><a href="#install">Install</a><a href="#pricing">Pricing</a>
+    <a href="#" onclick="openQS();return false">Search</a><a href="#" onclick="openSignin();return false">Sign in</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <div class="eyebrow"><span>New</span> <span style="background:none;color:var(--muted);padding:0" id="heroCount"></span></div>
+      <h1>Claude Code skills, prompts &amp; rules — <em>ready to copy.</em></h1>
+      <p class="sub">A hand-picked library of SKILL.md files, CLAUDE.md rules and prompts for Claude Code, Codex, Cursor and friends. Find one, copy it, ship faster.</p>
+      <div class="hero-cta">
+        <a href="#library" class="btn pri">Browse the library →</a>
+        <button class="btn" onclick="tryRandom()">🎲 Try one</button>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-top"><div class="t">⭐ Featured · Four rules for a lean CLAUDE.md</div><span class="type Rules">Rules</span></div>
+      <pre id="featPre"></pre>
+      <div class="feat-bot">
+        <button class="btn pri sm" id="featCopy" onclick="copyTip(TIPS[0].id,this)">Copy all</button>
+        <button class="btn sm" onclick="openEmail()">✉️ Email it to my computer</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="install">
+    <div class="sec-h"><div><h2>Add Promptshelf to your agent</h2><p>Let your agent search the shelf on its own.</p></div></div>
+    <div class="install">
+      <div class="tabs" id="instTabs"></div>
+      <div id="instBody"></div>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="sec-h"><div><h2>The library</h2><p>Every tip, filterable by agent and topic.</p></div></div>
+    <div class="browser">
+      <aside class="side" id="side"></aside>
+      <div style="min-width:0">
+        <div class="toolbar">
+          <div class="search">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" placeholder="Search prompts, rules, skills…" autocomplete="off">
+            <kbd>/</kbd>
+          </div>
+          <div class="seg" id="sortSeg">
+            <button data-s="new" class="on">Newest</button>
+            <button data-s="saved">Most saved</button>
+          </div>
+        </div>
+        <div class="chips" id="agentChips"></div>
+        <div class="result-meta" id="meta"></div>
+        <div class="grid" id="grid"><!--STATIC_GRID--><article class="card" data-id="sk-handoff"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#sk-handoff">Handoff: compress a session for a fresh start</a></h3><div class="use">When context is filling up, write a doc the next session can pick up from cold.</div><div class="peek">name: handoff</div><div class="card-foot"><span>30 Nov · ♥ 3.9K</span><button class="copy" data-copy="sk-handoff">Copy</button></div></article><article class="card" data-id="sk-debug"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex · Any agent</span></div><h3><a href="#sk-debug">Systematic debugging</a></h3><div class="use">Stops guess-and-patch loops: hypothesis, evidence, then fix.</div><div class="peek">name: systematic-debugging</div><div class="card-foot"><span>30 Nov · ♥ 4.5K</span><button class="copy" data-copy="sk-debug">Copy</button></div></article><article class="card" data-id="sk-tdd"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#sk-tdd">Test-driven development loop</a></h3><div class="use">Red, green, refactor — enforced, one behaviour at a time.</div><div class="peek">name: tdd</div><div class="card-foot"><span>29 Nov · ♥ 3.3K</span><button class="copy" data-copy="sk-tdd">Copy</button></div></article><article class="card" data-id="sk-brainstorm"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex · Any agent</span></div><h3><a href="#sk-brainstorm">Clarify before building</a></h3><div class="use">Turns a vague request into a spec through a short round of questions.</div><div class="peek">name: clarify-first</div><div class="card-foot"><span>29 Nov · ♥ 2.9K</span><button class="copy" data-copy="sk-brainstorm">Copy</button></div></article><article class="card" data-id="sk-plan-exec"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code</span></div><h3><a href="#sk-plan-exec">Plan, then execute in batches</a></h3><div class="use">Write a numbered plan, then work through it with checkpoints.</div><div class="peek">name: plan-execute</div><div class="card-foot"><span>28 Nov · ♥ 2.6K</span><button class="copy" data-copy="sk-plan-exec">Copy</button></div></article><article class="card" data-id="sk-webapp-test"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#sk-webapp-test">Web app testing with Playwright</a></h3><div class="use">Let the agent click through your app and check it actually works.</div><div class="peek">name: webapp-testing</div><div class="card-foot"><span>28 Nov · ♥ 3.1K</span><button class="copy" data-copy="sk-webapp-test">Copy</button></div></article><article class="card" data-id="sk-mcp-builder"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code</span></div><h3><a href="#sk-mcp-builder">MCP server builder</a></h3><div class="use">Scaffold a well-designed MCP server for any API.</div><div class="peek">name: mcp-builder</div><div class="card-foot"><span>27 Nov · ♥ 2.5K</span><button class="copy" data-copy="sk-mcp-builder">Copy</button></div></article><article class="card" data-id="sk-skill-creator"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#sk-skill-creator">Skill creator</a></h3><div class="use">Turn a workflow you keep repeating into a reusable skill.</div><div class="peek">name: skill-creator</div><div class="card-foot"><span>27 Nov · ♥ 3K</span><button class="copy" data-copy="sk-skill-creator">Copy</button></div></article><article class="card" data-id="lean-claude-md"><div class="card-tags"><span class="type Rules">Rules</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#lean-claude-md">Four rules for a lean CLAUDE.md</a></h3><div class="use">Drop at the top of any rules file to keep the agent focused and honest.</div><div class="peek">## Working principles</div><div class="card-foot"><span>26 Nov · ♥ 4.2K</span><button class="copy" data-copy="lean-claude-md">Copy</button></div></article><article class="card" data-id="sk-frontend"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex · Cursor</span></div><h3><a href="#sk-frontend">Frontend design with a point of view</a></h3><div class="use">Commit to an aesthetic direction before writing any UI code.</div><div class="peek">name: frontend-direction</div><div class="card-foot"><span>26 Nov · ♥ 4.1K</span><button class="copy" data-copy="sk-frontend">Copy</button></div></article><article class="card" data-id="sk-react"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex · Cursor</span></div><h3><a href="#sk-react">React &amp; Next.js performance rules</a></h3><div class="use">Catch the re-render, waterfall and bundle mistakes agents commonly make.</div><div class="peek">name: react-performance</div><div class="card-foot"><span>26 Nov · ♥ 2.3K</span><button class="copy" data-copy="sk-react">Copy</button></div></article><article class="card" data-id="sk-postgres"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#sk-postgres">Postgres schema &amp; query hygiene</a></h3><div class="use">Safer migrations and faster queries from your agent.</div><div class="peek">name: postgres-hygiene</div><div class="card-foot"><span>25 Nov · ♥ 2K</span><button class="copy" data-copy="sk-postgres">Copy</button></div></article><article class="card" data-id="sk-static"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#sk-static">Static analysis sweep</a></h3><div class="use">Run the right linters and type checkers, then triage the findings sensibly.</div><div class="peek">name: static-sweep</div><div class="card-foot"><span>25 Nov · ♥ 1.6K</span><button class="copy" data-copy="sk-static">Copy</button></div></article><article class="card" data-id="delete-first"><div class="card-tags"><span class="type Prompt">Prompt</span><span class="agent">Any agent</span></div><h3><a href="#delete-first">Delete-first project review</a></h3><div class="use">Find dead code, unused deps and stale files before adding anything new.</div><div class="peek">Review this repository with one goal: find things we can DELETE.</div><div class="card-foot"><span>24 Nov · ♥ 3.2K</span><button class="copy" data-copy="delete-first">Copy</button></div></article><article class="card" data-id="sk-worktrees"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code</span></div><h3><a href="#sk-worktrees">Parallel work with git worktrees</a></h3><div class="use">Run several agents on separate branches without them stepping on each other.</div><div class="peek">name: git-worktrees</div><div class="card-foot"><span>24 Nov · ♥ 2.2K</span><button class="copy" data-copy="sk-worktrees">Copy</button></div></article><article class="card" data-id="sk-deps"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#sk-deps">Safe dependency upgrades</a></h3><div class="use">Upgrade packages one risk level at a time, reading changelogs first.</div><div class="peek">name: dep-upgrade</div><div class="card-foot"><span>24 Nov · ♥ 1.4K</span><button class="copy" data-copy="sk-deps">Copy</button></div></article><article class="card" data-id="sk-a11y"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex · Cursor</span></div><h3><a href="#sk-a11y">Accessibility audit</a></h3><div class="use">Find and fix the issues that block keyboard and screen-reader users.</div><div class="peek">name: a11y-audit</div><div class="card-foot"><span>23 Nov · ♥ 1.3K</span><button class="copy" data-copy="sk-a11y">Copy</button></div></article><article class="card" data-id="sk-changelog"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex · Any agent</span></div><h3><a href="#sk-changelog">Changelog from commits</a></h3><div class="use">Turn git history into a release note users actually understand.</div><div class="peek">name: changelog</div><div class="card-foot"><span>23 Nov · ♥ 1.1K</span><button class="copy" data-copy="sk-changelog">Copy</button></div></article><article class="card" data-id="pr-self-check"><div class="card-tags"><span class="type Prompt">Prompt</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#pr-self-check">PR self-check before you push</a></h3><div class="use">Have the agent review its own diff like a strict senior reviewer.</div><div class="peek">Run `git diff main...HEAD` and review it as a strict senior engineer.</div><div class="card-foot"><span>22 Nov · ♥ 2.9K</span><button class="copy" data-copy="pr-self-check">Copy</button></div></article><article class="card" data-id="coordinator-skill"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code</span></div><h3><a href="#coordinator-skill">Coordinator skill for parallel subagents</a></h3><div class="use">Split big tasks into independent chunks and merge the results.</div><div class="peek">name: coordinator</div><div class="card-foot"><span>20 Nov · ♥ 2.6K</span><button class="copy" data-copy="coordinator-skill">Copy</button></div></article><article class="card" data-id="design-polish"><div class="card-tags"><span class="type Prompt">Prompt</span><span class="agent">Claude Code · Codex · Cursor</span></div><h3><a href="#design-polish">Make this UI not look AI-generated</a></h3><div class="use">Push generated frontends past the generic purple-gradient look.</div><div class="peek">Restyle this UI so it looks intentionally designed, not templated.</div><div class="card-foot"><span>18 Nov · ♥ 3.5K</span><button class="copy" data-copy="design-polish">Copy</button></div></article><article class="card" data-id="mac-cleanup"><div class="card-tags"><span class="type Prompt">Prompt</span><span class="agent">Claude Code</span></div><h3><a href="#mac-cleanup">Safe Mac disk cleanup</a></h3><div class="use">Reclaim gigabytes from caches and build artefacts without deleting anything important.</div><div class="peek">Help me free disk space on this Mac. Be conservative.</div><div class="card-foot"><span>15 Nov · ♥ 2K</span><button class="copy" data-copy="mac-cleanup">Copy</button></div></article><article class="card" data-id="html-page"><div class="card-tags"><span class="type Rules">Rules</span><span class="agent">Any agent</span></div><h3><a href="#html-page">Single-file HTML page rules</a></h3><div class="use">Get clean, self-contained HTML pages that just open and work.</div><div class="peek">When asked for a web page:</div><div class="card-foot"><span>12 Nov · ♥ 1.5K</span><button class="copy" data-copy="html-page">Copy</button></div></article><article class="card" data-id="model-router"><div class="card-tags"><span class="type Rules">Rules</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#model-router">Pick the cheapest model that can do it</a></h3><div class="use">Cut token spend by routing simple work to smaller models.</div><div class="peek">Model routing:</div><div class="card-foot"><span>10 Nov · ♥ 2.2K</span><button class="copy" data-copy="model-router">Copy</button></div></article><article class="card" data-id="long-run-checkpoint"><div class="card-tags"><span class="type Rules">Rules</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#long-run-checkpoint">Checkpoint file for multi-hour runs</a></h3><div class="use">Survive context resets: the agent keeps a running progress log.</div><div class="peek">For any task expected to take more than ~30 minutes:</div><div class="card-foot"><span>8 Nov · ♥ 2K</span><button class="copy" data-copy="long-run-checkpoint">Copy</button></div></article><article class="card" data-id="test-first-bug"><div class="card-tags"><span class="type Prompt">Prompt</span><span class="agent">Any agent</span></div><h3><a href="#test-first-bug">Reproduce the bug before fixing it</a></h3><div class="use">Stops agents from 'fixing' things they never actually reproduced.</div><div class="peek">Bug: &lt;describe it&gt;</div><div class="card-foot"><span>5 Nov · ♥ 2.8K</span><button class="copy" data-copy="test-first-bug">Copy</button></div></article><article class="card" data-id="launch-checklist"><div class="card-tags"><span class="type Subagents">Subagents</span><span class="agent">Claude Code</span></div><h3><a href="#launch-checklist">Pre-launch checklist agent</a></h3><div class="use">A reviewer subagent that walks the launch checklist for you.</div><div class="peek">name: launch-check</div><div class="card-foot"><span>2 Nov · ♥ 1.2K</span><button class="copy" data-copy="launch-checklist">Copy</button></div></article><article class="card" data-id="readme-writer"><div class="card-tags"><span class="type Prompt">Prompt</span><span class="agent">Any agent · Grok</span></div><h3><a href="#readme-writer">README that people actually read</a></h3><div class="use">Generate a concise README from the codebase itself.</div><div class="peek">Read this repo and write a README.md with exactly these sections:</div><div class="card-foot"><span>29 Oct · ♥ 980</span><button class="copy" data-copy="readme-writer">Copy</button></div></article><article class="card" data-id="github-connector"><div class="card-tags"><span class="type Connector">Connector</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#github-connector">Read-only GitHub connector setup</a></h3><div class="use">Give your agent issue and PR context without write access.</div><div class="peek">Add a read-only GitHub MCP server:</div><div class="card-foot"><span>25 Oct · ♥ 1.1K</span><button class="copy" data-copy="github-connector">Copy</button></div></article><article class="card" data-id="cost-audit"><div class="card-tags"><span class="type Prompt">Prompt</span><span class="agent">Claude Code</span></div><h3><a href="#cost-audit">Token cost audit of my session</a></h3><div class="use">See where tokens went and how to spend fewer next time.</div><div class="peek">Look back over this session and estimate where tokens went:</div><div class="card-foot"><span>21 Oct · ♥ 870</span><button class="copy" data-copy="cost-audit">Copy</button></div></article><article class="card" data-id="security-pass"><div class="card-tags"><span class="type Prompt">Prompt</span><span class="agent">Claude Code · Codex · Cursor</span></div><h3><a href="#security-pass">Security pass on changed files</a></h3><div class="use">Quick OWASP-style sweep focused only on what changed.</div><div class="peek">Review only files changed vs main for security issues:</div><div class="card-foot"><span>18 Oct · ♥ 1.7K</span><button class="copy" data-copy="security-pass">Copy</button></div></article><article class="card" data-id="commit-msg"><div class="card-tags"><span class="type Rules">Rules</span><span class="agent">Any agent · Grok</span></div><h3><a href="#commit-msg">Conventional commit messages</a></h3><div class="use">Consistent, scannable git history from your agent.</div><div class="peek">Commit messages:</div><div class="card-foot"><span>14 Oct · ♥ 760</span><button class="copy" data-copy="commit-msg">Copy</button></div></article><article class="card" data-id="design-tokens"><div class="card-tags"><span class="type Skill">Skill</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#design-tokens">Extract design tokens from a messy CSS codebase</a></h3><div class="use">Turn scattered hex codes and pixel values into a token system.</div><div class="peek">name: extract-tokens</div><div class="card-foot"><span>10 Oct · ♥ 1.3K</span><button class="copy" data-copy="design-tokens">Copy</button></div></article><article class="card" data-id="launch-tweet"><div class="card-tags"><span class="type Prompt">Prompt</span><span class="agent">Any agent · Grok</span></div><h3><a href="#launch-tweet">Launch post that isn't cringe</a></h3><div class="use">Draft a plain, specific launch announcement from your changelog.</div><div class="peek">Read CHANGELOG.md and write 3 versions of a launch post (≤ 280 chars each).</div><div class="card-foot"><span>6 Oct · ♥ 640</span><button class="copy" data-copy="launch-tweet">Copy</button></div></article><article class="card" data-id="overnight-run"><div class="card-tags"><span class="type Rules">Rules</span><span class="agent">Claude Code · Codex</span></div><h3><a href="#overnight-run">Overnight autonomous run guardrails</a></h3><div class="use">Let the agent work unattended without waking up to chaos.</div><div class="peek">While running unattended:</div><div class="card-foot"><span>2 Oct · ♥ 1.4K</span><button class="copy" data-copy="overnight-run">Copy</button></div></article><article class="card" data-id="explain-codebase"><div class="card-tags"><span class="type Prompt">Prompt</span><span class="agent">Any agent · Cursor</span></div><h3><a href="#explain-codebase">Map an unfamiliar codebase in 10 minutes</a></h3><div class="use">Onboard fast to a repo you've never seen.</div><div class="peek">I'm new to this repo. Give me:</div><div class="card-foot"><span>28 Sept · ♥ 2.3K</span><button class="copy" data-copy="explain-codebase">Copy</button></div></article><!--/STATIC_GRID--></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="needs">
+    <div class="sec-h"><div><h2>Find by need</h2><p>Jump straight to what you're stuck on.</p></div></div>
+    <div class="needs" id="needGrid"></div>
+  </section>
+
+  <section id="checker">
+    <div class="sec-h"><div><h2>Check your rules file</h2><p>Paste a CLAUDE.md / AGENTS.md and get instant feedback. Runs entirely in your browser.</p></div></div>
+    <div class="checker">
+      <div>
+        <textarea id="rulesIn" placeholder="# CLAUDE.md&#10;&#10;Paste your rules file here…"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri sm" onclick="checkRules()">Check it</button><button class="btn sm" onclick="document.getElementById('rulesIn').value=SAMPLE_RULES;checkRules()">Load sample</button></div>
+      </div>
+      <div class="report" id="report"><div style="color:var(--muted)">Your report will appear here.</div></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-h"><div><h2>Claude Code skills: common questions</h2></div></div>
+    <div class="faq">
+      <details open><summary>What is a Claude Code skill?</summary><p>A skill is a folder with a <code>SKILL.md</code> file: a name, a description that tells Claude when to use it, and step-by-step instructions. Claude Code loads it automatically when a task matches the description.</p></details>
+      <details><summary>How do I install a skill from Promptshelf?</summary><p>Copy the skill and save it as <code>.claude/skills/&lt;name&gt;/SKILL.md</code> in your project, or <code>~/.claude/skills/&lt;name&gt;/SKILL.md</code> to use it in every project. Restart Claude Code and it will pick it up.</p></details>
+      <details><summary>What is the difference between CLAUDE.md and a skill?</summary><p><code>CLAUDE.md</code> is always loaded and holds project-wide rules. A skill only loads when its description matches the task, so it can hold longer, specialised instructions without filling the context window.</p></details>
+      <details><summary>Do these prompts work with Codex and Cursor?</summary><p>Most do. Each tip lists the agents it has been used with. Rules files also work as <code>AGENTS.md</code> for Codex or as Cursor rules.</p></details>
+      <details><summary>Is Promptshelf free?</summary><p>Yes. Every tip in the library is free to copy. Pro adds sync across devices and update alerts.</p></details>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="sec-h"><div><h2>Pricing</h2><p>The library is free forever. Pro adds sync and extras.</p></div></div>
+    <div class="prices">
+      <div class="price"><div style="font-weight:600">Free</div><div class="amt">$0</div><ul><li>Every tip in the library</li><li>Copy history on this device</li><li>MCP read access</li><li>RSS + email updates</li></ul><a href="#library" class="btn" style="width:100%;justify-content:center">Start browsing</a></div>
+      <div class="price pro"><div style="font-weight:600;color:var(--accent)">Pro · 1 year</div><div class="amt">$49<s>$79</s></div><ul><li>Everything in Free</li><li>Sync copies across devices</li><li>Update alerts for rules you copied</li><li>Full skill pack download</li><li>Early access to playbooks</li></ul><button class="btn pri" style="width:100%;justify-content:center" onclick="openSignin()">Get Pro</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#top" class="logo" style="color:var(--text)"><div class="logo-mark">P</div>Promptshelf</a>
+        <p style="margin-top:10px;max-width:280px">Prompts, rules and skills for coding agents. Copy, paste, ship.</p>
+        <div class="toggles">
+          <button class="tg" onclick="toggleSet('motion')"><span class="sw on" id="sw-motion"></span>Motion</button>
+          <button class="tg" onclick="toggleSet('shortcuts')"><span class="sw on" id="sw-shortcuts"></span>Shortcuts</button>
+        </div>
+      </div>
+      <div><h5>Library</h5><a href="#library">All tips</a><button class="lnk" onclick="setSort('new');go()">Recently added</button><a href="#needs">Topics</a></div>
+      <div><h5>Promptshelf</h5><a href="#checker">Rules checker</a><a href="#install">Install</a><a href="#pricing">Pricing</a></div>
+      <div><h5>Follow</h5><button class="lnk" onclick="openEmail()">Email updates</button><button class="lnk" onclick="toast('RSS feed coming soon')">RSS</button></div>
+    </div>
+    <div class="fbot"><span>© 2026 Promptshelf</span><span>Privacy · Terms · Support</span></div>
+  </div>
+</footer>
+
+<!-- tip modal -->
+<div class="ov" id="tipOv" onclick="if(event.target===this)closeAll()"><div class="modal" id="tipModal"></div></div>
+<!-- quick search -->
+<div class="ov" id="qsOv" onclick="if(event.target===this)closeAll()"><div class="modal qs"><input id="qsIn" placeholder="Search tips…" autocomplete="off"><div class="qs-list" id="qsList"></div></div></div>
+<!-- generic small modal -->
+<div class="ov" id="smOv" onclick="if(event.target===this)closeAll()"><div class="modal" style="max-width:420px" id="smModal"></div></div>
+<!-- drawer -->
+<div class="drawer" id="drawer">
+  <div class="drawer-h"><div><b>Your copies</b><div style="font-size:12px;color:var(--dim)">On this device</div></div><button class="x" onclick="closeAll()">×</button></div>
+  <div class="drawer-b" id="drawerB"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TIPS = [
+{id:"lean-claude-md",title:"Four rules for a lean CLAUDE.md",type:"Rules",agents:["Claude Code","Codex"],topic:"Codebase",use:"Drop at the top of any rules file to keep the agent focused and honest.",date:"2026-11-26",saves:4210,body:`## Working principles
+
+1. Think before typing
+   State your plan in 2–3 lines before editing. If the request is ambiguous, ask one question instead of guessing.
+
+2. Smallest change that works
+   Touch only the files the task needs. No drive-by refactors, renames or formatting sweeps.
+
+3. Prove it
+   After a change, run the narrowest test or command that shows it works, and paste the result.
+
+4. Say what you didn't do
+   End with anything skipped, assumed or left broken, so nothing is a surprise later.`},
+{id:"delete-first",title:"Delete-first project review",type:"Prompt",agents:["Any agent"],topic:"Review",use:"Find dead code, unused deps and stale files before adding anything new.",date:"2026-11-24",saves:3180,body:`Review this repository with one goal: find things we can DELETE.
+
+List, with file paths and evidence:
+- Unused exports, functions and components (no references)
+- Dependencies in package files that nothing imports
+- Feature flags that are always on or always off
+- Files not touched in 12+ months that nothing imports
+- Duplicate utilities that do the same job
+
+For each item give a confidence (high/med/low) and the exact command to verify.
+Do not delete anything yet. Output a table, highest-confidence first.`},
+{id:"pr-self-check",title:"PR self-check before you push",type:"Prompt",agents:["Claude Code","Codex"],topic:"Review",use:"Have the agent review its own diff like a strict senior reviewer.",date:"2026-11-22",saves:2890,body:`Run \`git diff main...HEAD\` and review it as a strict senior engineer.
+
+Check for:
+- Logic bugs and unhandled edge cases (null, empty, large input)
+- Missing or weak tests for new branches
+- Secrets, debug logs, commented-out code
+- Breaking API or schema changes without migration
+- Naming that doesn't match the rest of the codebase
+
+Reply with: BLOCKERS, SHOULD FIX, NITS. Quote the line for each. If clean, say "Ship it" and why.`},
+{id:"coordinator-skill",title:"Coordinator skill for parallel subagents",type:"Skill",agents:["Claude Code"],topic:"Long runs",use:"Split big tasks into independent chunks and merge the results.",date:"2026-11-20",saves:2640,body:`---
+name: coordinator
+description: Use when a task has 3+ independent parts that can run in parallel.
+---
+
+1. Break the task into independent units. Each unit must be doable without seeing the others.
+2. For each unit write a self-contained brief: goal, files in scope, done-criteria, what NOT to touch.
+3. Dispatch one subagent per unit.
+4. When all return, check for conflicts (same file edited twice, contradictory assumptions).
+5. Merge, run the full test suite once, and report per-unit status in a table.`},
+{id:"design-polish",title:"Make this UI not look AI-generated",type:"Prompt",agents:["Claude Code","Codex","Cursor"],topic:"Design",use:"Push generated frontends past the generic purple-gradient look.",date:"2026-11-18",saves:3520,body:`Restyle this UI so it looks intentionally designed, not templated.
+
+- Pick ONE accent colour and use it sparingly (CTAs, focus, one highlight).
+- Replace generic gradients and glassmorphism with flat surfaces and real borders.
+- Use a type scale with clear contrast: big confident headings, calm body text.
+- Tighten spacing to a 4/8px grid; align everything to it.
+- Remove emoji icons; use one consistent icon set or none.
+- Add real empty, loading and error states.
+
+Show me a before/after list of what you changed.`},
+{id:"mac-cleanup",title:"Safe Mac disk cleanup",type:"Prompt",agents:["Claude Code"],topic:"Codebase",use:"Reclaim gigabytes from caches and build artefacts without deleting anything important.",date:"2026-11-15",saves:1980,body:`Help me free disk space on this Mac. Be conservative.
+
+1. Measure first: show the 20 largest folders under ~ using du (don't descend into ~/Library/Mobile Documents).
+2. Identify safe-to-remove items: node_modules in projects untouched 90+ days, Xcode DerivedData, Homebrew cache, Docker dangling images, pip/npm caches.
+3. Print the exact commands and expected space saved, as a table.
+4. WAIT for my confirmation before running anything. Never touch Documents, Desktop, Photos or iCloud.`},
+{id:"html-page",title:"Single-file HTML page rules",type:"Rules",agents:["Any agent"],topic:"Design",use:"Get clean, self-contained HTML pages that just open and work.",date:"2026-11-12",saves:1520,body:`When asked for a web page:
+- One self-contained .html file: inline CSS and JS, no build step.
+- Mobile-first, works at 360px wide.
+- Semantic HTML, real <button>s, visible focus states.
+- System font stack unless asked otherwise.
+- No external images; use inline SVG.
+- Respect prefers-reduced-motion and prefers-color-scheme.`},
+{id:"model-router",title:"Pick the cheapest model that can do it",type:"Rules",agents:["Claude Code","Codex"],topic:"Models and cost",use:"Cut token spend by routing simple work to smaller models.",date:"2026-11-10",saves:2210,body:`Model routing:
+- Search, grep, file listing, summarising logs → smallest/fastest model.
+- Routine edits with clear instructions → mid-tier model.
+- Architecture, tricky debugging, security review → top model.
+
+Before starting a long task, estimate tokens and say which tier you'll use for each phase.
+Never re-read a whole large file when a targeted grep will do.`},
+{id:"long-run-checkpoint",title:"Checkpoint file for multi-hour runs",type:"Rules",agents:["Claude Code","Codex"],topic:"Long runs",use:"Survive context resets: the agent keeps a running progress log.",date:"2026-11-08",saves:2050,body:`For any task expected to take more than ~30 minutes:
+
+Maintain PROGRESS.md at the repo root with:
+- Goal (one line)
+- Done: bullet list with commit hashes
+- In progress: what and where
+- Next: ordered list
+- Gotchas: anything learned the hard way
+
+Update it after every meaningful step. On restart, read PROGRESS.md before anything else.`},
+{id:"test-first-bug",title:"Reproduce the bug before fixing it",type:"Prompt",agents:["Any agent"],topic:"Codebase",use:"Stops agents from 'fixing' things they never actually reproduced.",date:"2026-11-05",saves:2760,body:`Bug: <describe it>
+
+Before changing any source code:
+1. Write a failing test that reproduces this exact bug.
+2. Run it and show me it fails for the right reason.
+3. Only then fix the code.
+4. Run the test again plus the surrounding test file.
+
+If you cannot reproduce it, stop and tell me what you tried.`},
+{id:"launch-checklist",title:"Pre-launch checklist agent",type:"Subagents",agents:["Claude Code"],topic:"Launch",use:"A reviewer subagent that walks the launch checklist for you.",date:"2026-11-02",saves:1240,body:`---
+name: launch-check
+description: Run before any production release.
+tools: Read, Grep, Bash
+---
+
+Verify and report pass/fail for each:
+- Env vars documented and present in prod config
+- Error tracking + logging wired up
+- 404 and 500 pages exist
+- OG image, favicon, title and meta description set
+- Robots.txt and sitemap correct
+- Analytics firing on key events
+- Rate limits on public endpoints
+- Backups configured and one restore tested`},
+{id:"readme-writer",title:"README that people actually read",type:"Prompt",agents:["Any agent","Grok"],topic:"Writing",use:"Generate a concise README from the codebase itself.",date:"2026-10-29",saves:980,body:`Read this repo and write a README.md with exactly these sections:
+
+1. One-sentence what-it-is
+2. 30-second quickstart (copy-pasteable commands that actually work — verify them)
+3. What problem it solves, in 3 bullets
+4. Configuration table (only real options found in code)
+5. Contributing in 3 lines
+
+No badges wall, no marketing fluff, no sections without content.`},
+{id:"github-connector",title:"Read-only GitHub connector setup",type:"Connector",agents:["Claude Code","Codex"],topic:"Codebase",use:"Give your agent issue and PR context without write access.",date:"2026-10-25",saves:1110,body:`Add a read-only GitHub MCP server:
+
+claude mcp add github --scope project \\
+  -- npx -y @modelcontextprotocol/server-github
+
+Create a fine-grained token with ONLY:
+- Contents: read
+- Issues: read
+- Pull requests: read
+
+Store it as GITHUB_PERSONAL_ACCESS_TOKEN in your shell, never in the repo.`},
+{id:"cost-audit",title:"Token cost audit of my session",type:"Prompt",agents:["Claude Code"],topic:"Models and cost",use:"See where tokens went and how to spend fewer next time.",date:"2026-10-21",saves:870,body:`Look back over this session and estimate where tokens went:
+- Large file reads (which files, roughly how big)
+- Repeated reads of the same file
+- Long tool outputs that could have been filtered
+- Back-and-forth that a clearer first prompt would have avoided
+
+Give me 5 concrete changes to my rules file that would cut cost next time.`},
+{id:"security-pass",title:"Security pass on changed files",type:"Prompt",agents:["Claude Code","Codex","Cursor"],topic:"Review",use:"Quick OWASP-style sweep focused only on what changed.",date:"2026-10-18",saves:1690,body:`Review only files changed vs main for security issues:
+- Injection (SQL, shell, template)
+- Missing authz checks on new routes
+- Secrets or tokens in code or logs
+- Unsafe deserialisation / eval
+- SSRF via user-supplied URLs
+- Overly permissive CORS
+
+For each finding: file:line, severity, a one-line exploit scenario, and the fix.`},
+{id:"commit-msg",title:"Conventional commit messages",type:"Rules",agents:["Any agent","Grok"],topic:"Writing",use:"Consistent, scannable git history from your agent.",date:"2026-10-14",saves:760,body:`Commit messages:
+- Format: type(scope): summary   (feat, fix, refactor, docs, test, chore)
+- Summary in imperative mood, ≤ 60 chars, no trailing period
+- Body explains WHY, not what; wrap at 72
+- One logical change per commit; split if you wrote "and"`},
+{id:"design-tokens",title:"Extract design tokens from a messy CSS codebase",type:"Skill",agents:["Claude Code","Codex"],topic:"Design",use:"Turn scattered hex codes and pixel values into a token system.",date:"2026-10-10",saves:1330,body:`---
+name: extract-tokens
+description: Use when a codebase has inconsistent colours/spacing.
+---
+
+1. Grep all colour literals, font sizes, spacings, radii, shadows.
+2. Cluster near-duplicates (e.g. #333 and #343434).
+3. Propose a token set: color.*, space.*, radius.*, font.size.*.
+4. Show a mapping table old → token with usage counts.
+5. After approval, replace literals with tokens file by file, running visual tests between files.`},
+{id:"launch-tweet",title:"Launch post that isn't cringe",type:"Prompt",agents:["Any agent","Grok"],topic:"Launch",use:"Draft a plain, specific launch announcement from your changelog.",date:"2026-10-06",saves:640,body:`Read CHANGELOG.md and write 3 versions of a launch post (≤ 280 chars each).
+
+Rules: lead with what the user can now DO. One concrete number or example. No "excited to announce", no rocket emoji, no hashtags. Plain words a developer would actually say.`},
+{id:"overnight-run",title:"Overnight autonomous run guardrails",type:"Rules",agents:["Claude Code","Codex"],topic:"Long runs",use:"Let the agent work unattended without waking up to chaos.",date:"2026-10-02",saves:1450,body:`While running unattended:
+- Work on a new branch; never push to main.
+- Commit after each passing step with a clear message.
+- If tests fail 3 times on the same issue, stop that thread and note it in PROGRESS.md.
+- Never run destructive commands (rm -rf, DROP, force-push).
+- Never install new dependencies without listing them for review.
+- Stop when the budget/time limit is reached and write a summary.`},
+{id:"explain-codebase",title:"Map an unfamiliar codebase in 10 minutes",type:"Prompt",agents:["Any agent","Cursor"],topic:"Codebase",use:"Onboard fast to a repo you've never seen.",date:"2026-09-28",saves:2330,body:`I'm new to this repo. Give me:
+1. What it does in 2 sentences
+2. Entry points (how it starts, main routes/commands)
+3. A folder map: each top-level dir in one line
+4. The 5 files I should read first, and why
+5. How data flows for the most important user action
+6. How to run it and its tests locally
+
+Cite file paths for every claim.`},
+{id:"sk-handoff",title:"Handoff: compress a session for a fresh start",type:"Skill",agents:["Claude Code","Codex"],topic:"Long runs",use:"When context is filling up, write a doc the next session can pick up from cold.",date:"2026-11-30",saves:3940,body:`---
+name: handoff
+description: Use when the context window is getting full, before /clear, or when handing work to another agent or person.
+---
+
+Write HANDOFF.md at the repo root. Keep it under 80 lines.
+
+## Goal
+One sentence: what we are trying to achieve and why.
+
+## State
+- Branch, last commit hash, whether tests pass right now.
+- Files changed so far (path + one line each).
+
+## Decisions made
+Each decision with the reason. Include options we rejected and why, so they aren't re-tried.
+
+## Open problems
+What is broken or unknown, with the exact error text.
+
+## Next 3 steps
+Concrete, ordered, each small enough to finish in one go.
+
+## Don't
+Traps we hit: commands that hang, files not to touch, flaky tests.
+
+Finish by printing: "Start the next session with: read HANDOFF.md and continue from Next step 1."`},
+{id:"sk-debug",title:"Systematic debugging",type:"Skill",agents:["Claude Code","Codex","Any agent"],topic:"Codebase",use:"Stops guess-and-patch loops: hypothesis, evidence, then fix.",date:"2026-11-30",saves:4480,body:`---
+name: systematic-debugging
+description: Use for any bug, failing test or unexpected behaviour, before proposing a fix.
+---
+
+Never change code until step 4.
+
+1. Reproduce
+   Get the failure on demand. Record the exact command and the full error.
+
+2. Narrow
+   Find the smallest input and the earliest point where state goes wrong. Use logs, a debugger or bisection (git bisect for regressions).
+
+3. Hypothesise
+   Write 2–3 possible root causes. For each, name one observation that would confirm or kill it. Run those checks.
+
+4. Fix the root cause
+   Change the minimum. If the fix is in a symptom location, explain why the root can't be fixed.
+
+5. Prove it
+   Add a regression test that failed before and passes now. Run the surrounding suite.
+
+If three fixes in a row fail, stop: report what you've ruled out and ask before trying more. Repeated failure means the mental model is wrong, not that you need a fourth patch.`},
+{id:"sk-tdd",title:"Test-driven development loop",type:"Skill",agents:["Claude Code","Codex"],topic:"Codebase",use:"Red, green, refactor — enforced, one behaviour at a time.",date:"2026-11-29",saves:3310,body:`---
+name: tdd
+description: Use when implementing a new feature or behaviour with a clear expected outcome.
+---
+
+For each behaviour, one at a time:
+
+RED
+- Write ONE test describing the behaviour from the caller's view.
+- Run it. It must fail, and fail for the expected reason (not a typo or import error).
+
+GREEN
+- Write the simplest code that passes. Hard-coding is allowed if the next test will force generality.
+- Run the full file. All green.
+
+REFACTOR
+- Remove duplication, improve names. Tests stay green after every change.
+
+Rules
+- Never write production code without a failing test that demands it.
+- Never edit a test to make it pass unless the test itself was wrong — and say so.
+- Mock only at system boundaries (network, clock, filesystem), not your own modules.
+- Commit after each green+refactor cycle.`},
+{id:"sk-brainstorm",title:"Clarify before building",type:"Skill",agents:["Claude Code","Codex","Any agent"],topic:"Codebase",use:"Turns a vague request into a spec through a short round of questions.",date:"2026-11-29",saves:2870,body:`---
+name: clarify-first
+description: Use when a feature request is vague, has several reasonable readings, or would take more than an hour to build.
+---
+
+1. Restate the request in one sentence.
+2. Read the relevant code first so questions are informed, not generic.
+3. Ask at most 5 questions, ONE at a time, each multiple-choice with your recommended option first. Focus on:
+   - Who uses it and the main success case
+   - What's out of scope
+   - Edge cases that change the design (empty, huge, concurrent, offline)
+   - Constraints: performance, compatibility, deadlines
+4. Propose 2–3 approaches with trade-offs in a small table. Recommend one.
+5. After agreement, write SPEC.md: goal, non-goals, design, test plan, task list.
+
+Don't start coding until SPEC.md is approved. If the request is already crystal clear, skip to step 5 and say so.`},
+{id:"sk-plan-exec",title:"Plan, then execute in batches",type:"Skill",agents:["Claude Code"],topic:"Long runs",use:"Write a numbered plan, then work through it with checkpoints.",date:"2026-11-28",saves:2650,body:`---
+name: plan-execute
+description: Use for multi-file features or refactors expected to take more than ~20 minutes.
+---
+
+PLAN
+- Write PLAN.md with numbered tasks. Each task: files touched, the change, how to verify. A task should take 2–10 minutes.
+- Order so the code compiles and tests pass after every task.
+- Mark risky tasks with ⚠ and explain the risk.
+
+EXECUTE
+- Work in batches of 3 tasks.
+- After each task: run its verification, tick it in PLAN.md, commit.
+- After each batch: short report (done / surprises / plan changes) and continue unless something ⚠ went wrong.
+
+CHANGE
+- If reality breaks the plan, stop, update PLAN.md with the new tasks and why, then carry on. Never silently deviate.`},
+{id:"sk-webapp-test",title:"Web app testing with Playwright",type:"Skill",agents:["Claude Code","Codex"],topic:"Review",use:"Let the agent click through your app and check it actually works.",date:"2026-11-28",saves:3120,body:`---
+name: webapp-testing
+description: Use to verify UI changes or debug frontend behaviour in a real browser.
+---
+
+Setup
+- Start the dev server in the background; wait until the port responds before testing.
+- Use Playwright (Chromium, headless). Install if missing: npx playwright install chromium.
+
+Approach
+1. Write a short script for the user flow, not a full test suite.
+2. Prefer role/text selectors: getByRole('button', { name: 'Save' }). Avoid brittle CSS chains.
+3. Wait for state, not time: await expect(locator).toBeVisible(). Never sleep().
+4. Capture evidence on each key step: screenshot, console errors, failed network requests.
+5. Check mobile width (390px) as well as desktop.
+
+Report
+- Pass/fail per step, with screenshot paths.
+- Any console error or 4xx/5xx request, even if the flow "passed".
+
+Always stop the dev server when finished.`},
+{id:"sk-mcp-builder",title:"MCP server builder",type:"Skill",agents:["Claude Code"],topic:"Codebase",use:"Scaffold a well-designed MCP server for any API.",date:"2026-11-27",saves:2540,body:`---
+name: mcp-builder
+description: Use when creating an MCP server to connect an agent to an API or service.
+---
+
+Design first
+- List the 5–10 tasks an agent will actually do. Design tools around tasks, not around raw endpoints.
+- Name tools verb_noun (search_issues, create_invoice). Descriptions say WHEN to use the tool, not just what it does.
+- Mark read-only tools; keep destructive ones separate and explicit.
+
+Build
+- TypeScript (official SDK) or Python (FastMCP).
+- Validate inputs with a schema (zod / pydantic). Return clear, actionable error messages ("Project not found — call list_projects first").
+- Paginate and trim responses; offer a concise and a detailed format. Never dump megabytes into context.
+- Read secrets from env vars only.
+
+Verify
+- Run the MCP inspector against every tool.
+- Write 5 realistic questions an agent should answer using the server, and check it can.`},
+{id:"sk-skill-creator",title:"Skill creator",type:"Skill",agents:["Claude Code","Codex"],topic:"Writing",use:"Turn a workflow you keep repeating into a reusable skill.",date:"2026-11-27",saves:2980,body:`---
+name: skill-creator
+description: Use when the user wants to package a repeated workflow, checklist or domain knowledge as a skill.
+---
+
+1. Interview: what triggers this workflow, what does done look like, what goes wrong most often? Get one real example.
+2. Write the description first — it decides when the skill loads. Pattern: "Use when <situation>. <What it does>." Include words the user would naturally say.
+3. Keep SKILL.md under ~300 lines: steps, rules, and failure modes. Move long reference material to references/*.md and say when to read each.
+4. Move anything deterministic (parsing, validation, formatting) into scripts/ and tell the agent to run them rather than redo the logic.
+5. Add one worked example of input → output.
+6. Test: run 3 prompts that SHOULD trigger it and 2 that shouldn't. Tighten the description until triggering is right.
+
+Install to .claude/skills/<name>/ for the project or ~/.claude/skills/<name>/ for everywhere.`},
+{id:"sk-frontend",title:"Frontend design with a point of view",type:"Skill",agents:["Claude Code","Codex","Cursor"],topic:"Design",use:"Commit to an aesthetic direction before writing any UI code.",date:"2026-11-26",saves:4120,body:`---
+name: frontend-direction
+description: Use when building any new page, component or app UI.
+---
+
+Before code, decide and state in 4 lines:
+- Purpose and audience
+- Aesthetic direction (e.g. editorial, brutalist, soft/organic, technical/dense, playful) — pick one and commit
+- Type pairing: a distinctive display face + a readable body face
+- Palette: one dominant, one accent, neutrals. No default purple gradient.
+
+Build
+- Layout with intent: asymmetry, generous or deliberately tight spacing, clear hierarchy.
+- One memorable detail per screen (a texture, a motion, an unusual layout move).
+- Motion: a few purposeful transitions; respect prefers-reduced-motion.
+- Real states: empty, loading, error, long text, tiny screens.
+
+Avoid: centred-everything hero + 3 feature cards, emoji icons, Inter-on-white defaults, glassmorphism for no reason.`},
+{id:"sk-react",title:"React & Next.js performance rules",type:"Skill",agents:["Claude Code","Codex","Cursor"],topic:"Codebase",use:"Catch the re-render, waterfall and bundle mistakes agents commonly make.",date:"2026-11-26",saves:2310,body:`---
+name: react-performance
+description: Use when writing or reviewing React / Next.js components or data fetching.
+---
+
+Data
+- Fetch in parallel (Promise.all), never sequential awaits for independent data.
+- Fetch on the server (RSC / route handlers) when possible; don't ship fetch logic to the client.
+- Use Suspense boundaries so slow parts don't block the whole page.
+
+Rendering
+- Keep state as low in the tree as possible.
+- Derive values during render instead of syncing them with useEffect.
+- Memoise only after measuring; stable keys on lists (never index for reorderable lists).
+
+Bundle
+- Import from the specific module, not barrel files.
+- Dynamic-import heavy, below-the-fold components.
+- Check the bundle analyzer after adding a dependency.
+
+Before finishing, list any rule you deliberately broke and why.`},
+{id:"sk-postgres",title:"Postgres schema & query hygiene",type:"Skill",agents:["Claude Code","Codex"],topic:"Codebase",use:"Safer migrations and faster queries from your agent.",date:"2026-11-25",saves:1980,body:`---
+name: postgres-hygiene
+description: Use when writing migrations, SQL queries or ORM models for Postgres.
+---
+
+Schema
+- Every table: primary key, created_at/updated_at timestamptz.
+- Foreign keys with explicit ON DELETE behaviour; index every FK column.
+- Use text + check constraints over varchar(n); numeric for money, never float.
+- Row-level security on any table exposed to clients.
+
+Migrations
+- Additive first: add column (nullable) → backfill in batches → add constraint → switch reads.
+- CREATE INDEX CONCURRENTLY on large tables.
+- Every migration has a tested down/rollback path.
+
+Queries
+- No SELECT * in application code.
+- Run EXPLAIN ANALYZE on any new query touching > 10k rows; avoid seq scans on hot paths.
+- Fix N+1s with joins or batched IN queries.
+- Parameterise everything — never string-concatenate SQL.`},
+{id:"sk-static",title:"Static analysis sweep",type:"Skill",agents:["Claude Code","Codex"],topic:"Review",use:"Run the right linters and type checkers, then triage the findings sensibly.",date:"2026-11-25",saves:1640,body:`---
+name: static-sweep
+description: Use before a release or after a large refactor to find bugs tools can catch.
+---
+
+1. Detect stack and run what's available:
+   - TS/JS: tsc --noEmit, eslint
+   - Python: ruff, mypy or pyright
+   - Go: go vet, staticcheck
+   - Any: semgrep --config auto, gitleaks for secrets
+2. Group findings: real bugs → security → type holes → style.
+3. Fix real bugs and security items; show each diff.
+4. For style noise, propose config changes instead of 200 tiny edits.
+5. Never silence a warning with ignore comments without a written reason next to it.
+
+Report a table: tool, count before, count after, items left and why.`},
+{id:"sk-worktrees",title:"Parallel work with git worktrees",type:"Skill",agents:["Claude Code"],topic:"Long runs",use:"Run several agents on separate branches without them stepping on each other.",date:"2026-11-24",saves:2190,body:`---
+name: git-worktrees
+description: Use when running more than one agent/task in parallel on the same repo.
+---
+
+Create
+  git worktree add ../<repo>-<task> -b <task>
+  cd ../<repo>-<task> && install deps && run tests (baseline must be green)
+
+Rules
+- One task per worktree, one agent per worktree.
+- Don't share a dev server port; pick a unique one per worktree.
+- Commit often; rebase on main before finishing.
+
+Finish
+- Run full tests, push, open a PR.
+- Clean up: git worktree remove ../<repo>-<task>  and  git branch -d <task> after merge.
+
+List active ones anytime with: git worktree list`},
+{id:"sk-deps",title:"Safe dependency upgrades",type:"Skill",agents:["Claude Code","Codex"],topic:"Codebase",use:"Upgrade packages one risk level at a time, reading changelogs first.",date:"2026-11-24",saves:1420,body:`---
+name: dep-upgrade
+description: Use when updating dependencies or fixing outdated/vulnerable packages.
+---
+
+1. List outdated packages and group: patch, minor, major. Flag any with known vulnerabilities.
+2. Patch + minor: upgrade together, run tests, commit.
+3. Majors: ONE per commit. Before each, read its changelog/migration guide and list breaking changes that affect this codebase (grep for the APIs).
+4. Apply migrations, run tests + build + a quick manual smoke check.
+5. If a major is painful, stop and report the effort estimate instead of half-finishing.
+
+Never upgrade the lockfile wholesale in one commit. Never add --force / --legacy-peer-deps without explaining why.`},
+{id:"sk-a11y",title:"Accessibility audit",type:"Skill",agents:["Claude Code","Codex","Cursor"],topic:"Design",use:"Find and fix the issues that block keyboard and screen-reader users.",date:"2026-11-23",saves:1270,body:`---
+name: a11y-audit
+description: Use when reviewing UI for accessibility or before launching a public page.
+---
+
+Automated pass
+- Run axe (via Playwright @axe-core/playwright) on each key page. Fix all serious/critical findings.
+
+Manual pass (the bits tools miss)
+- Keyboard only: can you reach and operate everything? Visible focus at all times? No traps in modals.
+- Every image: meaningful alt, or alt="" if decorative.
+- Forms: each input has a real <label>; errors are announced and tied to the field.
+- Colour contrast ≥ 4.5:1 for body text; information isn't colour-only.
+- Headings in order; one h1; landmarks (header/nav/main/footer).
+- Buttons are <button>, links are <a href>. No click handlers on divs.
+- Respects prefers-reduced-motion and 200% zoom.
+
+Report: issue, WCAG criterion, file:line, fix.`},
+{id:"sk-changelog",title:"Changelog from commits",type:"Skill",agents:["Claude Code","Codex","Any agent"],topic:"Launch",use:"Turn git history into a release note users actually understand.",date:"2026-11-23",saves:1150,body:`---
+name: changelog
+description: Use when preparing a release, writing release notes or updating CHANGELOG.md.
+---
+
+1. Collect: git log <last-tag>..HEAD --no-merges, plus merged PR titles if available.
+2. Drop noise: chores, CI, typo fixes, internal refactors with no user effect.
+3. Group under: Added, Changed, Fixed, Removed, Security. Breaking changes go first with a ⚠ and migration steps.
+4. Rewrite each line for users: what they can now do or what stopped breaking. Not "refactor auth module".
+5. Link PRs/issues.
+6. Suggest a semver bump based on the contents and explain it.
+
+Prepend to CHANGELOG.md under a new version heading with today's date.`}
+];
+const SAMPLE_RULES = `# CLAUDE.md
+You are an expert developer. Always write clean code.
+Use TypeScript.
+Run npm test before finishing.
+Be very careful and think hard about everything and make sure the code is perfect and also good and has no bugs.`;
+
+// ---- Analytics: fill in your IDs; loads only on your own domain ----
+const ANALYTICS = {domain:"promptshelf.dev", ga4:"G-XXXXXXXXXX", posthogKey:"", posthogHost:"https://us.i.posthog.com"};
+const ON_SITE = location.hostname===ANALYTICS.domain||location.hostname==="www."+ANALYTICS.domain;
+function loadScript(src){const s=document.createElement("script");s.async=true;s.src=src;document.head.appendChild(s);return s}
+if(ON_SITE&&/^G-[A-Z0-9]{6,}$/.test(ANALYTICS.ga4)&&!ANALYTICS.ga4.includes("XXXX")){
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  gtag("js",new Date());gtag("config",ANALYTICS.ga4);loadScript("https://www.googletagmanager.com/gtag/js?id="+ANALYTICS.ga4);
+}
+if(ON_SITE&&ANALYTICS.posthogKey){
+  loadScript(ANALYTICS.posthogHost.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js").onload=()=>{
+    window.posthog&&posthog.init(ANALYTICS.posthogKey,{api_host:ANALYTICS.posthogHost,person_profiles:"identified_only"})};
+}
+function track(name,props={}){
+  try{window.gtag&&gtag("event",name,props)}catch{}
+  try{window.posthog&&posthog.capture&&posthog.capture(name,props)}catch{}
+}
+let searchTimer;
+
+const LS = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const state = {q:"",agent:"All",topic:"All",type:"All",sort:"new"};
+let copies = LS.get("ps_copies",[]);
+const settings = LS.get("ps_settings",{motion:true,shortcuts:true});
+const $ = s=>document.querySelector(s);
+const esc = s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n=>n>=1000?(n/1000).toFixed(1).replace(".0","")+"K":n;
+const fdate = d=>new Date(d+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const AGENTS = ["All","Claude Code","Codex","Any agent","Cursor","Grok"];
+const TOPICS = ["Codebase","Review","Design","Models and cost","Long runs","Launch","Writing"];
+const TYPES = ["Prompt","Rules","Skill","Subagents","Connector"];
+
+function filtered(){
+  const q=state.q.toLowerCase().trim();
+  let r=TIPS.filter(t=>(state.agent==="All"||t.agents.includes(state.agent))&&(state.topic==="All"||t.topic===state.topic)&&(state.type==="All"||t.type===state.type)&&(!q||(t.title+" "+t.use+" "+t.body+" "+t.type+" "+t.topic).toLowerCase().includes(q)));
+  return r.sort((a,b)=>state.sort==="new"?b.date.localeCompare(a.date):b.saves-a.saves);
+}
+function copyIcon(){return '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>'}
+function render(){
+  $("#agentChips").innerHTML=AGENTS.map(a=>`<button class="chip ${state.agent===a?"on":""}" data-a="${a}">${a}<small>${a==="All"?TIPS.length:TIPS.filter(t=>t.agents.includes(a)).length}</small></button>`).join("");
+  const sb=(k,v,lbl,n)=>`<button class="${state[k]===v?"on":""}" data-k="${k}" data-v="${v}">${lbl}<small>${n}</small></button>`;
+  $("#side").innerHTML=`<h4>Library</h4>${sb("topic","All","All tips",TIPS.length)}
+   <h4>Topics</h4>${TOPICS.map(t=>sb("topic",t,t,TIPS.filter(x=>x.topic===t).length)).join("")}
+   <h4>Type</h4>${sb("type","All","Any type",TIPS.length)}${TYPES.map(t=>sb("type",t,t,TIPS.filter(x=>x.type===t).length)).join("")}`;
+  const r=filtered();
+  const parts=[state.topic!=="All"&&state.topic,state.type!=="All"&&state.type,state.q&&`“${state.q}”`].filter(Boolean);
+  $("#meta").innerHTML=`${r.length} tip${r.length!==1?"s":""}${parts.length?" · "+esc(parts.join(" · "))+' · <button style="color:var(--accent)" onclick="resetF()">Clear</button>':""}`;
+  $("#grid").innerHTML=r.length?r.map(t=>{const done=copies.some(c=>c.id===t.id);return `<article class="card" data-id="${t.id}">
+    <div class="card-tags"><span class="type ${t.type}">${t.type}</span><span class="agent">${t.agents.join(" · ")}</span></div>
+    <h3><a href="#${t.id}">${esc(t.title)}</a></h3><div class="use">${esc(t.use)}</div>
+    <div class="peek">${esc(t.body.split("\n").find(l=>l.trim()&&l!=="---"))}</div>
+    <div class="card-foot"><span>${fdate(t.date)} · ♥ ${fmt(t.saves)}</span><button class="copy ${done?"done":""}" data-copy="${t.id}">${copyIcon()}${done?"Copied":"Copy"}</button></div></article>`}).join(""):`<div class="empty" style="grid-column:1/-1">Nothing matches. <button style="color:var(--accent)" onclick="resetF()">Clear filters</button></div>`;
+  $("#copyCount").textContent=copies.length;
+}
+function resetF(){state.q="";state.agent="All";state.topic="All";state.type="All";$("#q").value="";render()}
+function setSort(s){state.sort=s;document.querySelectorAll("#sortSeg button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));render()}
+function go(){$("#library").scrollIntoView()}
+
+async function copyTip(id,btn){
+  const t=TIPS.find(x=>x.id===id);
+  track("tip_copy",{tip_id:id,tip_type:t.type,topic:t.topic});
+  let ok=true;
+  try{await navigator.clipboard.writeText(t.body)}catch{ok=fallbackCopy(t.body)}
+  if(!copies.some(c=>c.id===id)){copies.unshift({id,at:Date.now()});LS.set("ps_copies",copies)}
+  if(btn){const o=btn.innerHTML;btn.classList.add("done");btn.innerHTML=(btn.id==="featCopy"?"":copyIcon())+"Copied";if(btn.id==="featCopy")setTimeout(()=>{btn.innerHTML=o;btn.classList.remove("done")},1600)}
+  toast(ok?"Copied to clipboard":"Saved to Your copies (select text to copy)");
+  render();
+}
+function fallbackCopy(txt){try{const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const r=document.execCommand("copy");ta.remove();return r}catch{return false}}
+
+function openTip(id){
+  const t=TIPS.find(x=>x.id===id);const done=copies.some(c=>c.id===id);
+  track("tip_view",{tip_id:id,tip_type:t.type,topic:t.topic});
+  $("#tipModal").innerHTML=`<div class="modal-h"><div><div class="card-tags"><span class="type ${t.type}">${t.type}</span><span class="agent">${t.agents.join(" · ")} · ${t.topic}</span></div><h3>${esc(t.title)}</h3><p>${esc(t.use)}</p></div><button class="x" onclick="closeAll()">×</button></div>
+  <pre>${esc(t.body)}</pre>
+  <div class="modal-f"><span>Added ${fdate(t.date)} · ♥ ${fmt(t.saves)} saves</span><div style="display:flex;gap:8px"><button class="btn sm" onclick="openEmail('${t.id}')">✉️ Email</button><button class="copy ${done?"done":""}" onclick="copyTip('${t.id}',this)">${copyIcon()}${done?"Copied":"Copy"}</button></div></div>`;
+  closeAll();$("#tipOv").classList.add("show");
+  document.title=`${t.title} — ${t.type} for ${t.agents[0]} | Promptshelf`;
+  if(location.hash!=="#"+id){try{history.replaceState(null,"","#"+id)}catch{}}
+}
+const BASE_TITLE=document.title;
+function routeHash(){const id=location.hash.slice(1);if(TIPS.some(t=>t.id===id))openTip(id)}
+window.addEventListener("hashchange",routeHash);
+function tryRandom(){openTip(TIPS[Math.floor(Math.random()*TIPS.length)].id)}
+function closeAll(){
+  const wasTip=$("#tipOv").classList.contains("show");
+  document.querySelectorAll(".ov").forEach(o=>o.classList.remove("show"));$("#drawer").classList.remove("show");
+  if(wasTip){document.title=BASE_TITLE;if(TIPS.some(t=>"#"+t.id===location.hash)){try{history.replaceState(null,"",location.pathname+location.search)}catch{}}}
+}
+
+function openDrawer(){
+  closeAll();
+  const list=copies.map(c=>({...TIPS.find(t=>t.id===c.id),at:c.at})).filter(x=>x.id);
+  $("#drawerB").innerHTML=list.length?list.map(t=>`<div class="dc" onclick="openTip('${t.id}')"><div><div style="font-weight:500;font-size:14px">${esc(t.title)}</div><small>${t.type} · copied ${new Date(t.at).toLocaleDateString()}</small></div><button class="copy" onclick="event.stopPropagation();copyTip('${t.id}',this)">${copyIcon()}</button></div>`).join("")+`<button class="btn sm" style="margin-top:8px" onclick="copies=[];LS.set('ps_copies',[]);render();openDrawer()">Clear history</button>`
+  :`<div class="empty" style="margin-top:20px">Nothing copied yet.<br><span style="font-size:13px">Tips you copy show up here.</span></div>`;
+  $("#drawer").classList.add("show");
+}
+
+let qsSel=0;
+function openQS(){closeAll();$("#qsOv").classList.add("show");$("#qsIn").value="";qsRender();setTimeout(()=>$("#qsIn").focus(),20)}
+function qsRender(){
+  const q=$("#qsIn").value.toLowerCase();
+  const r=TIPS.filter(t=>(t.title+" "+t.use+" "+t.topic+" "+t.type).toLowerCase().includes(q)).slice(0,8);
+  qsSel=Math.min(qsSel,Math.max(r.length-1,0));
+  $("#qsList").innerHTML=r.length?r.map((t,i)=>`<div class="qs-item ${i===qsSel?"on":""}" data-id="${t.id}"><span>${esc(t.title)}</span><small>${t.type}</small></div>`).join(""):`<div style="padding:20px;color:var(--muted)">No results</div>`;
+}
+$("#qsIn").addEventListener("input",()=>{qsSel=0;qsRender()});
+$("#qsIn").addEventListener("keydown",e=>{const items=[...document.querySelectorAll(".qs-item")];
+  if(e.key==="ArrowDown"){qsSel=Math.min(qsSel+1,items.length-1);qsRender();e.preventDefault()}
+  if(e.key==="ArrowUp"){qsSel=Math.max(qsSel-1,0);qsRender();e.preventDefault()}
+  if(e.key==="Enter"&&items[qsSel])openTip(items[qsSel].dataset.id)});
+$("#qsList").addEventListener("click",e=>{const i=e.target.closest(".qs-item");if(i)openTip(i.dataset.id)});
+
+function openSmall(html){closeAll();$("#smModal").innerHTML=html;$("#smOv").classList.add("show")}
+function openSignin(){track("signin_open");openSmall(`<div class="modal-h"><div><h3 style="margin:0">Sign in</h3><p>Sync your copies across devices.</p></div><button class="x" onclick="closeAll()">×</button></div>
+  <form class="form" style="padding:20px 22px" onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;color:var(--muted)&quot;>✨ Demo only — no account was created. Your copies stay on this device.</p>'">
+  <label style="font-size:13px;color:var(--muted)">Email</label><input type="email" required placeholder="you@example.com">
+  <button class="btn pri" style="width:100%;justify-content:center">Send magic link</button>
+  <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn" style="flex:1;justify-content:center" onclick="toast('Demo only')">GitHub</button><button type="button" class="btn" style="flex:1;justify-content:center" onclick="toast('Demo only')">Google</button></div></form>`)}
+function openEmail(id){const t=TIPS.find(x=>x.id===id)||TIPS[0];openSmall(`<div class="modal-h"><div><h3 style="margin:0">Email it to my computer</h3><p>${esc(t.title)}</p></div><button class="x" onclick="closeAll()">×</button></div>
+  <form class="form" style="padding:20px 22px" onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;color:var(--muted)&quot;>Demo only — nothing was sent. Use the Copy button instead.</p>'">
+  <input type="email" required placeholder="you@example.com"><button class="btn pri" style="width:100%;justify-content:center">Send</button></form>`)}
+
+function checkRules(){
+  const s=$("#rulesIn").value;const lines=s.split("\n").filter(l=>l.trim());const words=s.split(/\s+/).filter(Boolean).length;
+  const checks=[
+    [words>0&&words<900,"Length",words>=900?`${words} words — long files get skimmed; aim under ~600.`:`${words} words — nicely compact.`],
+    [!/you are an? (expert|senior|world)/i.test(s),"Role-play fluff",/you are an? (expert|senior|world)/i.test(s)?"“You are an expert…” adds little. Replace with concrete rules.":"No empty persona lines."],
+    [/(npm|pnpm|yarn|pytest|cargo|go|make|bun)\s+(test|run|build|lint)/i.test(s),"Runnable commands","Include the exact test/build/lint commands."],
+    [/(don't|do not|never)\b/i.test(s),"Explicit boundaries","Say what the agent must NOT do (files, commands, deps)."],
+    [!/\b(clean|perfect|good|best practices?|carefully|very)\b/i.test(s),"Vague words","Words like “clean”, “perfect”, “very careful” can't be checked. Be specific."],
+    [/^#{1,3}\s/m.test(s)&&lines.length>3,"Structure","Use headings and short bullet lists so it scans."],
+    [/(src\/|app\/|lib\/|\.ts|\.py|\.go|folder|directory)/i.test(s),"Project map","Point at key folders/files so the agent knows where things live."]
+  ];
+  const pass=checks.filter(c=>c[0]).length;const score=Math.round(pass/checks.length*100);
+  $("#report").innerHTML=s.trim()?`<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><span class="score" style="color:${score>70?"var(--green)":score>40?"var(--accent)":"#ff8a7a"}">${score}</span><span style="color:var(--muted)">/ 100 · ${pass} of ${checks.length} checks passed</span></div><ul>${checks.map(c=>`<li><span>${c[0]?"✅":"⚠️"}</span><div><b style="font-size:13.5px">${c[1]}</b><div style="color:var(--muted);font-size:13px">${c[2]}</div></div></li>`).join("")}</ul>`:`<div style="color:var(--muted)">Paste something first.</div>`;
+}
+
+const INSTALL=[
+ {k:"MCP",cmds:["claude mcp add promptshelf --transport http https://promptshelf.example/mcp"],note:"Five read-only tools. No sign-in needed to read."},
+ {k:"MCP Skills",cmds:["claude mcp add promptshelf-skills --transport http https://promptshelf.example/mcp/skills"],note:"Exposes every Skill tip as a loadable skill."},
+ {k:"Skills",cmds:["npx skills add promptshelf/skill-pack"],note:"Installs the skill pack into your local skills folder."},
+ {k:"Claude Code / Codex",cmds:["/plugin marketplace add promptshelf/plugins","/plugin install promptshelf@promptshelf","codex marketplace add promptshelf/plugins"],note:"Plugin bundles rules, skills and subagents together."}
+];
+let inst=0;
+function renderInstall(){
+  $("#instTabs").innerHTML=INSTALL.map((t,i)=>`<button class="${i===inst?"on":""}" onclick="inst=${i};renderInstall()">${t.k}</button>`).join("");
+  $("#instBody").innerHTML=INSTALL[inst].cmds.map(c=>`<div class="cmd"><code>${esc(c)}</code><button class="copy" onclick="cmdCopy(this,${JSON.stringify(c).replace(/"/g,"&quot;")})">${copyIcon()}Copy</button></div>`).join("")+`<div class="note">${INSTALL[inst].note} <span style="color:var(--dim)">(Demo URLs.)</span></div>`;
+}
+async function cmdCopy(btn,c){track("install_copy",{method:INSTALL[inst].k});try{await navigator.clipboard.writeText(c)}catch{fallbackCopy(c)}btn.classList.add("done");btn.innerHTML=copyIcon()+"Copied";setTimeout(()=>{btn.classList.remove("done");btn.innerHTML=copyIcon()+"Copy"},1500)}
+
+const NEEDS=[["🧭","Codebase","Onboard, map, refactor and keep repos tidy."],["⏱️","Long runs","Guardrails and checkpoints for hours-long autonomous work."],["🔍","Review","Self-review, security passes and PR checks."],["🎨","Design","Escape the generic AI look; tokens and polish."]];
+$("#needGrid").innerHTML=NEEDS.map(n=>`<button class="need" onclick="state.topic='${n[1]}';state.agent='All';render();go()"><span class="ic">${n[0]}</span><h3>${n[1]}</h3><p>${n[2]}</p><span>See ${TIPS.filter(t=>t.topic===n[1]).length} tips →</span></button>`).join("");
+
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800)}
+function applySettings(){document.body.classList.toggle("nomotion",!settings.motion);$("#sw-motion").classList.toggle("on",settings.motion);$("#sw-shortcuts").classList.toggle("on",settings.shortcuts)}
+function toggleSet(k){settings[k]=!settings[k];LS.set("ps_settings",settings);applySettings();toast(`${k[0].toUpperCase()+k.slice(1)} ${settings[k]?"on":"off"}`)}
+
+// events
+$("#q").addEventListener("input",e=>{state.q=e.target.value;render();clearTimeout(searchTimer);searchTimer=setTimeout(()=>state.q.trim()&&track("search",{search_term:state.q.trim(),results:filtered().length}),800)});
+$("#sortSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setSort(b.dataset.s)});
+$("#agentChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){state.agent=b.dataset.a;render();track("filter",{kind:"agent",value:state.agent})}});
+$("#side").addEventListener("click",e=>{const b=e.target.closest("button");if(b){state[b.dataset.k]=b.dataset.v;render();track("filter",{kind:b.dataset.k,value:b.dataset.v})}});
+$("#grid").addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(c){e.stopPropagation();copyTip(c.dataset.copy,c);return}const card=e.target.closest(".card");if(card){e.preventDefault();openTip(card.dataset.id)}});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeAll();
+  if(!settings.shortcuts)return;
+  const typing=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if(e.key==="/"&&!typing){e.preventDefault();openQS()}
+});
+
+$("#featPre").textContent=TIPS[0].body;
+$("#heroCount").textContent=`${TIPS.length} tips · updated ${fdate(TIPS[0].date)}`;
+applySettings();renderInstall();render();routeHash();
+</script>
+</body>
+</html>
