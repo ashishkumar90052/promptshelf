@@ -1050,7 +1050,7 @@ document.addEventListener("keydown",e=>{
 });
 
 $("#featPre").textContent=TIPS[0].body;
-$("#heroCount").textContent=`${TIPS.length} tips · updated ${fdate(TIPS[0].date)}`;
+$("#heroCount").textContent=`${TIPS.length} tips · updated ${fdate(TIPS.reduce((m,t)=>t.date>m?t.date:m,TIPS[0].date))}`;
 applySettings();renderInstall();render();routeHash();
 </script>
 </body>

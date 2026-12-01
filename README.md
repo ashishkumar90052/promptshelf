@@ -1,31 +1,67 @@
-# Promptshelf
+<div align="center">
 
-**A free, copy-paste library of Claude Code skills, prompts, CLAUDE.md rules and subagents for coding agents** (Claude Code, Codex, Cursor and others).
+<a href="https://ashishkumar90052.github.io/promptshelf/"><img src="assets/banner.png" alt="Promptshelf — Claude Code skills, prompts and rules, ready to copy" width="100%"></a>
 
-🔗 **Live site:** https://ashishkumar90052.github.io/promptshelf/
+<h3>A free, copy-paste library of Claude Code skills, prompts, CLAUDE.md rules and subagents</h3>
 
-Find a tip, tap **Copy**, paste it into your agent or your rules file. Skills come as ready-to-save `SKILL.md` files.
+<p>
+<a href="https://ashishkumar90052.github.io/promptshelf/"><img src="https://img.shields.io/badge/Live_site-Open_Promptshelf-f5c451?style=for-the-badge&labelColor=0a0a0b" alt="Live site"></a>
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/tips-36-f5c451?style=flat-square&labelColor=141417" alt="36 tips">
+<img src="https://img.shields.io/badge/skills-18-6ee0a0?style=flat-square&labelColor=141417" alt="18 skills">
+<img src="https://img.shields.io/badge/Claude_Code-✓-8ab4ff?style=flat-square&labelColor=141417" alt="Claude Code">
+<img src="https://img.shields.io/badge/Codex-✓-8ab4ff?style=flat-square&labelColor=141417" alt="Codex">
+<img src="https://img.shields.io/badge/Cursor-✓-8ab4ff?style=flat-square&labelColor=141417" alt="Cursor">
+<a href="https://github.com/ashishkumar90052/promptshelf/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/ashishkumar90052/promptshelf/pages.yml?style=flat-square&label=deploy&labelColor=141417" alt="Deploy status"></a>
+<img src="https://img.shields.io/badge/dependencies-0-ededef?style=flat-square&labelColor=141417" alt="Zero dependencies">
+</p>
+
+<p><b>Find a tip → tap Copy → paste it into your agent.</b><br>Skills come as ready-to-save <code>SKILL.md</code> files.</p>
+
+</div>
+
+<br>
+
+<table>
+<tr>
+<td width="72%" valign="top"><img src="assets/screens/desktop.png" alt="Promptshelf on desktop"></td>
+<td width="28%" valign="top"><img src="assets/screens/mobile.png" alt="Promptshelf on mobile"></td>
+</tr>
+<tr>
+<td align="center"><sub>Desktop</sub></td>
+<td align="center"><sub>Mobile</sub></td>
+</tr>
+</table>
+
+## ⚡ Quick start
+
+| I want to… | Do this |
+|---|---|
+| 📋 **Use a prompt** | Copy it from the site and paste into Claude Code, Codex or Cursor |
+| 📐 **Add rules** | Paste into `CLAUDE.md` (Claude Code), `AGENTS.md` (Codex) or Cursor rules |
+| 🧩 **Install a skill** | Save as `.claude/skills/<name>/SKILL.md` (project) or `~/.claude/skills/<name>/SKILL.md` (everywhere) |
+| 🤖 **Add a subagent** | Save as `.claude/agents/<name>.md` |
+
+## 📚 Contents
+
+- [Features](#-features)
+- [What's in the library](#-whats-in-the-library)
+- [How to use a tip](#-how-to-use-a-tip)
+- [Project structure](#-project-structure)
+- [How deployment works](#-how-deployment-works)
+- [Run it locally](#-run-it-locally)
+- [Add or edit a tip](#-add-or-edit-a-tip)
+- [SEO](#-seo)
+- [Analytics: live users, DAU and MAU](#-analytics-live-users-dau-and-mau)
+- [Custom domain](#-custom-domain)
+- [What's demo-only](#-whats-demo-only)
+- [Roadmap](#-roadmap)
 
 ---
 
-## Contents
-
-- [Features](#features)
-- [What's in the library](#whats-in-the-library)
-- [How to use a tip](#how-to-use-a-tip)
-- [Project structure](#project-structure)
-- [How deployment works](#how-deployment-works)
-- [Run it locally](#run-it-locally)
-- [Add or edit a tip](#add-or-edit-a-tip)
-- [SEO](#seo)
-- [Analytics: live users, DAU and MAU](#analytics-live-users-dau-and-mau)
-- [Custom domain](#custom-domain)
-- [What's demo-only](#whats-demo-only)
-- [Roadmap](#roadmap)
-
----
-
-## Features
+## ✨ Features
 
 | Area | What it does |
 |---|---|
@@ -46,7 +82,7 @@ Find a tip, tap **Copy**, paste it into your agent or your rules file. Skills co
 | **Mobile** | Responsive layout with a mobile menu |
 | **Theme** | Dark, `#0a0a0b` background, gold accent `#f5c451`, Inter + JetBrains Mono |
 
-## What's in the library
+## 📦 What's in the library
 
 **36 tips:** 18 skills, 10 prompts, 6 rules, 1 subagent setup and 1 connector setup.
 
@@ -74,14 +110,14 @@ Find a tip, tap **Copy**, paste it into your agent or your rules file. Skills co
 
 **Topics:** Codebase, Review, Design, Models and cost, Long runs, Launch, Writing.
 
-## How to use a tip
+## 🧭 How to use a tip
 
 - **Prompt:** paste it into Claude Code / Codex / Cursor.
 - **Rules:** add it to `CLAUDE.md` (Claude Code), `AGENTS.md` (Codex) or your Cursor rules.
 - **Skill:** save as `.claude/skills/<name>/SKILL.md` in a project, or `~/.claude/skills/<name>/SKILL.md` for every project. Claude Code loads it when a task matches its description.
 - **Subagents:** save under `.claude/agents/<name>.md`.
 
-## Project structure
+## 🧱 Project structure
 
 ```
 promptshelf/
@@ -90,7 +126,9 @@ promptshelf/
 │   ├── robots.txt             # generated
 │   ├── sitemap.xml            # generated
 │   ├── llms.txt               # generated: plain-text index of tips for AI tools
+│   ├── og.png                 # link-preview image (1200×630)
 │   └── .nojekyll              # tells GitHub Pages to serve files as-is
+├── assets/                    # README banner, og source SVGs, screenshots
 ├── scripts/
 │   └── seo-build.js           # prerenders cards + JSON-LD, writes sitemap/robots/llms
 ├── .github/workflows/
@@ -100,7 +138,7 @@ promptshelf/
 
 No framework and no dependencies: it is one static HTML file. Fonts load from Google Fonts.
 
-## How deployment works
+## 🚀 How deployment works
 
 Every push to `main` runs `.github/workflows/pages.yml`:
 
@@ -111,7 +149,7 @@ Every push to `main` runs `.github/workflows/pages.yml`:
 
 **One-time setup:** repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. Then push, or open **Actions → Deploy to GitHub Pages → Run workflow**.
 
-## Run it locally
+## 💻 Run it locally
 
 ```bash
 git clone https://github.com/ashishkumar90052/promptshelf
@@ -122,7 +160,7 @@ python3 -m http.server 8000 -d site                     # open http://localhost:
 
 Or just open `site/index.html` in a browser.
 
-## Add or edit a tip
+## 📝 Add or edit a tip
 
 Edit the `TIPS` array in `site/index.html`:
 
@@ -146,7 +184,7 @@ Steps...`
 
 The first tip in the array is the featured hero tip. Push to `main` and the site rebuilds.
 
-## SEO
+## 🔎 SEO
 
 Already in place:
 
@@ -161,12 +199,12 @@ Already in place:
 
 To do after launch:
 
-1. Add a 1200×630 `site/og.png` (logo + headline) for link previews.
+1. ✅ `site/og.png` link-preview image is included.
 2. Add the site in **Google Search Console** and submit `sitemap.xml`. Do the same in **Bing Webmaster Tools**.
 3. On a `github.io/promptshelf/` address Google ignores `robots.txt` (it only reads it at a domain root). Use a custom domain to fix that, or rely on the submitted sitemap.
 4. Share tip deep links on X, Reddit (r/ClaudeAI) and dev.to; backlinks matter more than anything else on-page.
 
-## Analytics: live users, DAU and MAU
+## 📈 Analytics: live users, DAU and MAU
 
 Tracking is built in but **off until you add an ID**. It only loads on your real domain, never on localhost or previews.
 
@@ -202,7 +240,7 @@ const ANALYTICS = {domain:"promptshelf.dev", ga4:"G-XXXXXXXXXX", posthogKey:"", 
 
 In GA4, register `tip_id`, `topic`, `search_term` as **custom dimensions** (Admin → Custom definitions) so you can break reports down by them. Searches with `results = 0` show what to write next.
 
-## Custom domain
+## 🌐 Custom domain
 
 1. Create `site/CNAME` containing your domain, e.g. `promptshelf.dev`.
 2. At your DNS provider, add a CNAME record `www → ashishkumar90052.github.io` (or A records for an apex domain, see GitHub's Pages docs).
@@ -210,7 +248,7 @@ In GA4, register `tip_id`, `topic`, `search_term` as **custom dimensions** (Admi
 
 The workflow picks up the new address automatically.
 
-## What's demo-only
+## 🧪 What's demo-only
 
 These work in the UI but don't do anything real yet (they need a backend):
 
@@ -220,7 +258,7 @@ These work in the UI but don't do anything real yet (they need a backend):
 - MCP / plugin install commands (the URLs are placeholders)
 - Sync of "Your copies" across devices: copies are stored only in the browser
 
-## Roadmap
+## 🔮 Roadmap
 
 - Real accounts and sync (e.g. Supabase auth + table for copies)
 - Save counts from real `tip_copy` data
@@ -231,4 +269,7 @@ These work in the UI but don't do anything real yet (they need a backend):
 
 ---
 
-All tips are original. Not affiliated with Anthropic, OpenAI or Cursor.
+<div align="center">
+<sub>All tips are original · Not affiliated with Anthropic, OpenAI or Cursor</sub><br>
+<sub>If this helps you, ⭐ the repo</sub>
+</div>
